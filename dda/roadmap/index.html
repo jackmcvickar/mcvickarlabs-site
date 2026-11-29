@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap · Divorce Discovery Assistant · McVickar Labs</title>
+<meta name="description" content="What's coming in Divorce Discovery Assistant: the plan, in the order we expect to deliver it. A new beta every two weeks.">
+<meta property="og:title" content="Roadmap · Divorce Discovery Assistant">
+<meta property="og:description" content="What's coming in Divorce Discovery Assistant, in the order we expect to deliver it.">
+<meta property="og:url" content="https://mcvickarlabs.com/dda/roadmap/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcvickarlabs.com/icon-512.png">
+<link rel="canonical" href="https://mcvickarlabs.com/dda/roadmap/">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --ink: #1c1c1e;
+    --muted: #5f6368;
+    --line: #e3e1db;
+    --accent: #2f5d50;
+    --accent-soft: #e6efeb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141515;
+      --surface: #1c1d1e;
+      --ink: #ececea;
+      --muted: #a2a5a8;
+      --line: #2c2e30;
+      --accent: #8cc3b0;
+      --accent-soft: #1f2b27;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .brand { color: var(--ink); text-decoration: none !important; display: flex; align-items: center; gap: 12px; font-weight: 600; letter-spacing: -0.01em; font-size: 18px; }
+  .mark { width: 35px; height: 30px; fill: var(--accent); flex: none; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  header nav { display: flex; gap: 22px; font-size: 15px; white-space: nowrap; }
+  header nav a { color: var(--muted); }
+  header nav a:hover, header nav a[aria-current="page"] { color: var(--ink); text-decoration: none; }
+  .hero { padding: 72px 0 12px; }
+  h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 18px; font-weight: 650; }
+  .lede { font-size: 19px; color: var(--muted); max-width: 620px; margin: 0; }
+  .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 44px 0 8px; }
+  .principle { border-top: 2px solid var(--accent); padding-top: 12px; }
+  .principle b { display: block; margin-bottom: 4px; }
+  .principle span { color: var(--muted); font-size: 15px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 56px 0 16px; font-weight: 600; }
+  .apps { display: grid; gap: 14px; }
+  .app {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 22px 22px 20px;
+  }
+  .app-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; margin-bottom: 6px; }
+  .app h3 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+  .tag { font-size: 12.5px; color: var(--accent); background: var(--accent-soft); padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+  .app p { margin: 0 0 12px; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  footer.wrap { margin-top: 72px; padding: 28px 20px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+  .eyebrow { font-size: 14px; color: var(--accent); font-weight: 600; letter-spacing: .02em; margin: 0 0 10px; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .feature { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .feature b { display: block; margin-bottom: 4px; font-size: 17px; }
+  .feature span { color: var(--muted); font-size: 15px; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .panel { border-top: 2px solid var(--accent); padding-top: 12px; }
+  .panel h3 { margin: 0 0 6px; font-size: 19px; }
+  .panel p { margin: 0; color: var(--muted); }
+  ul.plain { margin: 0; padding-left: 20px; color: var(--muted); }
+  ul.plain li { margin: 4px 0; }
+  .cta { margin-top: 56px; background: var(--accent-soft); border-radius: 14px; padding: 24px; }
+  .cta h3 { margin: 0 0 6px; font-size: 20px; }
+  .cta p { margin: 0 0 12px; color: var(--muted); }
+  .button { display: inline-block; background: var(--accent); color: var(--bg) !important; padding: 10px 18px; border-radius: 10px; font-weight: 600; text-decoration: none !important; }
+
+  .updated { font-size: 14px; color: var(--muted); margin: 14px 0 0; }
+  h2 .tag { text-transform: none; letter-spacing: 0; font-weight: 500; margin-left: 8px; vertical-align: 1px; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap"><a class="brand" href="/"><svg class="mark" viewBox="0 0 116 100" aria-hidden="true"><path d="M0 0H20L50 36L80 0H100V72H80V30L50 66L20 30V100H0Z"/><path d="M26 43L46 67V82H116V100H26Z"/></svg>McVickar Labs</a><nav aria-label="Site"><a href="/products/">Products</a><a href="mailto:testing@mcvickar.com">Contact</a></nav></div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow"><a href="/dda/">Divorce Discovery Assistant</a> · Roadmap</p>
+      <h1>What's coming</h1>
+      <p class="lede">We ship a new beta every two weeks. This is the plan, in the order we expect to deliver it. It is a plan, not a promise: what pilot offices tell us can change the order.</p>
+      <p class="updated">Updated November 29, 2026</p>
+    </section>
+
+    <h2>In beta now <span class="tag">Available</span></h2>
+    <ul class="plain">
+      <li>Point it at a folder, a drive or a box of scans: it makes its own copy, removes duplicates and keeps your originals untouched</li>
+      <li>Every bank, card and brokerage statement read, with its account, period and balances</li>
+      <li>What's received and what's missing, account by account and month by month</li>
+      <li>What changed since the last production, and which gaps it filled</li>
+      <li>A cover page for each account, ready for a printed binder</li>
+      <li>Every figure linked to the page it came from. When something can't be read, it says so instead of guessing</li>
+      <li>A locked package for the attorney, the court or the client, that checks every file when it's opened</li>
+      <li>Encrypted on your Mac, behind your own password. No uploads, no AI services</li>
+    </ul>
+
+    <h2>Next: December <span class="tag">Pilot build</span></h2>
+    <ul class="plain">
+      <li>Every transaction line read, and checked against the statement's own balances to the cent</li>
+      <li>Unusual spending: charges by category and month, each one click from its statement line</li>
+      <li>Scanned pages that can't be read are marked to check, never counted as missing</li>
+      <li>A built-in check that the Mac's text reading is working correctly</li>
+    </ul>
+
+    <h2>Early 2027 <span class="tag">Planned</span></h2>
+    <ul class="plain">
+      <li>New bank formats between app updates: a signed format file you download and open; the app itself never goes online</li>
+      <li>Teach it a statement it doesn't know: click the balances and the table once, and it reads that bank from then on</li>
+      <li>Transaction lines for more banks and card issuers</li>
+      <li>Use one case on two of your own Macs, through your own iCloud or a folder you choose</li>
+    </ul>
+
+    <h2>Later in 2027 <span class="tag">Exploring</span></h2>
+    <ul class="plain">
+      <li>For offices: each person signs in as themselves and sees only the matters they're given</li>
+      <li>An office matter list you can search by client, matter number or court case number</li>
+      <li>An office calendar of hearings, discovery deadlines and other key dates across matters</li>
+      <li>Texts, emails and co-parenting messages on one searchable timeline with the money</li>
+      <li>An iPhone companion, and secure messaging between attorney, staff and client</li>
+      <li>Optional suggestions from Apple's on-device AI, on Macs that have it, always checked against the page</li>
+    </ul>
+
+    <section class="cta">
+      <h3>Want to help shape this?</h3>
+      <a class="button" href="mailto:testing@mcvickar.com?subject=Divorce%20Discovery%20Assistant%20beta&amp;body=Name%3A%0D%0AOffice%20%28if%20you%27re%20an%20attorney%20or%20staff%29%3A%0D%0AWhich%20Mac%2C%20and%20which%20macOS%20version%3A%0D%0AHow%20you%27d%20use%20Divorce%20Discovery%20Assistant%3A%0D%0A">Join the beta</a>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 McVickar Labs, LLC · Divorce Discovery Assistant is a Mac app</span>
+    <span><a href="/">McVickar Labs</a> · <a href="mailto:testing@mcvickar.com">testing@mcvickar.com</a></span>
+  </footer>
+</body>
+</html>
