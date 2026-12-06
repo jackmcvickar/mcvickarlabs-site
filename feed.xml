@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>https://mcvickarlabs.com/news/</id>
+  <title>McVickar Labs: what's new</title>
+  <subtitle>Releases, betas and site updates from McVickar Labs.</subtitle>
+  <link rel="self" type="application/atom+xml" href="https://mcvickarlabs.com/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://mcvickarlabs.com/news/"/>
+  <updated>2026-12-06T12:00:00-06:00</updated>
+  <author><name>McVickar Labs</name></author>
+  <entry>
+    <id>https://mcvickarlabs.com/news/#2026-12-06-dda-videos</id>
+    <title>Divorce Discovery Assistant: Demo videos on the product page</title>
+    <link rel="alternate" type="text/html" href="https://mcvickarlabs.com/news/#2026-12-06-dda-videos"/>
+    <updated>2026-12-06T12:00:00-06:00</updated>
+    <category term="Divorce Discovery Assistant"/>
+    <summary>Five short videos on the Divorce Discovery Assistant page show the app at work on made-up sample data, starting with Spending.</summary>
+  </entry>
+  <entry>
+    <id>https://mcvickarlabs.com/news/#2026-12-05-dda-external-beta</id>
+    <title>Divorce Discovery Assistant: External beta open, with the Spending screen</title>
+    <link rel="alternate" type="text/html" href="https://mcvickarlabs.com/news/#2026-12-05-dda-external-beta"/>
+    <updated>2026-12-05T12:00:00-06:00</updated>
+    <category term="Divorce Discovery Assistant"/>
+    <summary>The Divorce Discovery Assistant beta is open to outside testers through Apple's TestFlight (build 59). This build has the Spending screen: charges by category, transfers to accounts nobody produced, and large charges.</summary>
+  </entry>
+  <entry>
+    <id>https://mcvickarlabs.com/news/#2026-12-05-pjtalk-external-beta</id>
+    <title>PJ Talk: Uploaded for external beta</title>
+    <link rel="alternate" type="text/html" href="https://mcvickarlabs.com/news/#2026-12-05-pjtalk-external-beta"/>
+    <updated>2026-12-05T12:00:00-06:00</updated>
+    <category term="PJ Talk"/>
+    <summary>PJ Talk has been uploaded to Apple for external beta testing.</summary>
+  </entry>
+  <entry>
+    <id>https://mcvickarlabs.com/news/#2026-11-29-dda-roadmap</id>
+    <title>Divorce Discovery Assistant: Public roadmap</title>
+    <link rel="alternate" type="text/html" href="https://mcvickarlabs.com/news/#2026-11-29-dda-roadmap"/>
+    <updated>2026-11-29T12:00:00-06:00</updated>
+    <category term="Divorce Discovery Assistant"/>
+    <summary>Divorce Discovery Assistant has a public roadmap page: what is in the beta now and what is planned next, in the order we expect to deliver it.</summary>
+  </entry>
+  <entry>
+    <id>https://mcvickarlabs.com/news/#2026-11-24-site-launch</id>
+    <title>McVickar Labs: mcvickarlabs.com launched</title>
+    <link rel="alternate" type="text/html" href="https://mcvickarlabs.com/news/#2026-11-24-site-launch"/>
+    <updated>2026-11-24T12:00:00-06:00</updated>
+    <category term="McVickar Labs"/>
+    <summary>The McVickar Labs site launched.</summary>
+  </entry>
+</feed>

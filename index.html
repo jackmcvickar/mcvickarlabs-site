@@ -10,6 +10,7 @@
 <meta property="og:url" content="https://mcvickarlabs.com/">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://mcvickarlabs.com/">
+<link rel="alternate" type="application/atom+xml" title="McVickar Labs: what's new" href="/feed.xml">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -84,6 +85,13 @@
   a:hover { text-decoration: underline; }
   footer.wrap { margin-top: 72px; padding: 28px 20px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
   footer .stamp { flex-basis: 100%; font-size: 13px; }
+  footer .updates { flex-basis: 100%; }
+  footer .updates b { color: var(--ink); font-weight: 600; }
+  footer .updates span { display: block; }
+  @media (max-width: 430px) {
+    header nav { gap: 14px; font-size: 14px; }
+    .brand { gap: 9px; font-size: 17px; }
+  }
   .cta { margin-top: 56px; background: var(--accent-soft); border-radius: 14px; padding: 24px; }
   .cta h3 { margin: 0 0 6px; font-size: 20px; }
   .cta p { margin: 0 0 12px; color: var(--muted); }
@@ -103,7 +111,7 @@
 </head>
 <body>
   <header>
-    <div class="wrap"><a class="brand" href="/"><svg class="mark" viewBox="0 0 116 100" aria-hidden="true"><path d="M0 0H20L50 36L80 0H100V72H80V30L50 66L20 30V100H0Z"/><path d="M26 43L46 67V82H116V100H26Z"/></svg>McVickar Labs</a><nav aria-label="Site"><a href="/products/">Products</a><a href="mailto:testing@mcvickar.com">Contact</a></nav></div>
+    <div class="wrap"><a class="brand" href="/"><svg class="mark" viewBox="0 0 116 100" aria-hidden="true"><path d="M0 0H20L50 36L80 0H100V72H80V30L50 66L20 30V100H0Z"/><path d="M26 43L46 67V82H116V100H26Z"/></svg>McVickar Labs</a><nav aria-label="Site"><a href="/products/">Products</a><a href="/news/">News</a><a href="mailto:testing@mcvickar.com">Contact</a></nav></div>
   </header>
 
   <main class="wrap">
@@ -145,11 +153,19 @@
         <div class="tester"><div><b>PJ Talk</b><span>Be first to try it when the beta opens.</span></div><a class="button" href="mailto:testing@mcvickar.com?subject=PJ%20Talk%20beta">Ask to hear when it's ready</a></div>
       </div>
     </section>
+    <section class="cta" id="get-updates">
+      <h3>Get updates</h3>
+      <div class="testers">
+        <div class="tester"><div><b>Follow the feed</b><span>Works in most news and mail apps.</span></div><a class="button" href="/feed.xml">Follow the feed</a></div>
+        <div class="tester"><div><b>Email me updates</b><span>We'll email you when something ships. No tracking, and one reply stops it.</span></div><a class="button" href="mailto:testing@mcvickar.com?subject=Send%20me%20updates&amp;body=Which%20products%3A%20(all%20%2F%20Divorce%20Discovery%20Assistant%20%2F%20PJ%20Journal%20%2F%20PJ%20Talk)%0D%0A">Email me updates</a></div>
+      </div>
+    </section>
   </main>
 
   <footer class="wrap">
     <span>© 2026 McVickar Labs, LLC</span>
     <span><a href="mailto:testing@mcvickar.com">testing@mcvickar.com</a></span>
+    <span class="updates"><b>Get updates</b><span><a href="/feed.xml">Follow the feed</a> · Works in most news and mail apps.</span><span><a href="mailto:testing@mcvickar.com?subject=Send%20me%20updates&amp;body=Which%20products%3A%20(all%20%2F%20Divorce%20Discovery%20Assistant%20%2F%20PJ%20Journal%20%2F%20PJ%20Talk)%0D%0A">Email me updates</a> · We'll email you when something ships. No tracking, and one reply stops it.</span></span>
     <span class="stamp">Last updated <time datetime="2026-12-06">December 6, 2026</time></span>
   </footer>
 </body>
