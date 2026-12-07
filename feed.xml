@@ -5,8 +5,17 @@
   <subtitle>Releases, betas and site updates from McVickar Labs.</subtitle>
   <link rel="self" type="application/atom+xml" href="https://mcvickarlabs.com/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://mcvickarlabs.com/news/"/>
-  <updated>2026-12-06T12:00:00-06:00</updated>
+  <updated>2026-12-07T12:00:00-06:00</updated>
   <author><name>McVickar Labs</name></author>
+  <entry>
+    <id>https://mcvickarlabs.com/news/#2026-12-07-pj-betas-open</id>
+    <title>PJ Journal and PJ Talk betas are open to anyone</title>
+    <link rel="alternate" type="text/html" href="https://mcvickarlabs.com/news/#2026-12-07-pj-betas-open"/>
+    <updated>2026-12-07T12:00:00-06:00</updated>
+    <category term="PJ Journal"/>
+    <category term="PJ Talk"/>
+    <summary>Anyone can now join the PJ Journal and PJ Talk betas through Apple's TestFlight. Open the link on your iPhone, iPad or Mac and TestFlight installs the beta.</summary>
+  </entry>
   <entry>
     <id>https://mcvickarlabs.com/news/#2026-12-06-dda-videos</id>
     <title>Divorce Discovery Assistant: Demo videos on the product page</title>
