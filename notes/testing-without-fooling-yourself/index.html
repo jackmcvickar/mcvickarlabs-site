@@ -175,7 +175,7 @@
       <p class="eyebrow"><a href="/notes/">A McVickar Labs working note</a></p>
       <h1>Testing without fooling yourself</h1>
       <p class="lede">The testing rules behind an app that reads people's bank statements, where a wrong number is worse than no number.</p>
-      <p class="byline">Jack McVickar · Published <time datetime="2026-12-10">December 10, 2026</time> · Last updated <time datetime="2026-12-10">December 10, 2026</time> · Version 1.0</p>
+      <p class="byline">Jack McVickar · Published <time datetime="2026-12-10">December 10, 2026</time> · Last updated <time datetime="2026-12-11">December 11, 2026</time> · Version 1.1</p>
     </section>
 
     <h2 id="the-rule-never-show-a-number-you-can-t-point-to">The rule: never show a number you can't point to</h2>
@@ -211,7 +211,7 @@
     <p>Made-up test data only proves the app handles made-up data. So the app is also checked against a real set of documents, in a way that never lets that data near the code.</p>
     <ul>
       <li><b>The repository holds only synthetic data, ever.</b> Every test fixture is invented: people, accounts and amounts.</li>
-      <li><b>The real-data check runs on a copy, outside the repository.</b> An older engine that already reads the same documents acts as the "oracle". Both read the copy, and only counts and masked shapes come back: "1,732 closing balances equal, 19 different, all from one bank", never a figure or a name.</li>
+      <li><b>The real-data check runs on a copy, outside the repository.</b> An older engine that already reads the same documents acts as the "oracle". Both read the copy, and only counts and masked shapes come back: for example, "1,200 closing balances equal, 15 different, all from one bank", never a figure or a name.</li>
       <li><b>The leak check runs before any push that changes tests or reading rules.</b> It loads the real values into memory only, scans every file in the repository for any of them, and must report 0 hits on the exact commit being pushed. It needs my password to unlock the real data, so it can't run without me.</li>
       <li><b>A gate before testers.</b> Before a pilot, a written pass/fail on the real set: what agrees, what differs, and for each difference whether the new app or the old engine is right. The new app was right more often than expected; the old engine had been filing a loan's balance as a savings balance for months.</li>
     </ul>
@@ -252,6 +252,7 @@
     <table class="cmp changes">
       <thead><tr><th scope="col">Version</th><th scope="col">Date</th><th scope="col">What changed</th></tr></thead>
       <tbody>
+        <tr><td>1.1</td><td><time datetime="2026-12-11">December 11, 2026</time></td><td>Example figures made generic.</td></tr>
         <tr><td>1.0</td><td><time datetime="2026-12-10">December 10, 2026</time></td><td>First published.</td></tr>
       </tbody>
     </table>
@@ -263,7 +264,7 @@
     <span>© 2026 McVickar Labs, LLC</span>
     <span><a href="/">McVickar Labs</a> · <a href="mailto:testing@mcvickar.com">testing@mcvickar.com</a></span>
     <span class="updates"><b>Get updates</b><span><a href="/feed.xml">Follow the feed</a> · Works in most news and mail apps.</span><span><a href="mailto:testing@mcvickar.com?subject=Send%20me%20updates&amp;body=Which%20products%3A%20(all%20%2F%20Divorce%20Discovery%20Assistant%20%2F%20PJ%20Journal%20%2F%20PJ%20Talk)%0D%0A">Email me updates</a> · We'll email you when something ships. No tracking, and one reply stops it.</span></span>
-    <span class="stamp">Last updated <time datetime="2026-12-10">December 10, 2026</time></span>
+    <span class="stamp">Last updated <time datetime="2026-12-11">December 11, 2026</time></span>
   </footer>
 </body>
 </html>
