@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing &amp; building a book with Claude + Claude Code · McVickar Labs</title>
+<meta name="description" content="A McVickar Labs working note: the setup for writing a book and turning it into PDF, EPUB and DOCX files with Claude and Claude Code. Shared freely.">
+<meta property="og:title" content="Writing &amp; building a book with Claude + Claude Code">
+<meta property="og:description" content="A McVickar Labs working note: the setup for writing a book and turning it into PDF, EPUB and DOCX files with Claude and Claude Code. Shared freely.">
+<meta property="og:url" content="https://mcvickarlabs.com/notes/writing-a-book-with-claude/">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://mcvickarlabs.com/notes/writing-a-book-with-claude/">
+<link rel="alternate" type="application/atom+xml" title="McVickar Labs: what's new" href="/feed.xml">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://mcvickarlabs.com/icon-512.png">
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --ink: #1c1c1e;
+    --muted: #5f6368;
+    --line: #e3e1db;
+    --accent: #2f5d50;
+    --accent-soft: #e6efeb;
+    --shadow: rgba(0, 0, 0, 0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141515;
+      --surface: #1c1d1e;
+      --ink: #ececea;
+      --muted: #a2a5a8;
+      --line: #2c2e30;
+      --accent: #8cc3b0;
+      --accent-soft: #1f2b27;
+      --shadow: rgba(0, 0, 0, 0.5);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .brand { color: var(--ink); text-decoration: none !important; display: flex; align-items: center; gap: 12px; font-weight: 600; letter-spacing: -0.01em; font-size: 18px; }
+  .mark { width: 35px; height: 30px; fill: var(--accent); flex: none; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  header nav { display: flex; gap: 22px; font-size: 15px; white-space: nowrap; }
+  header nav a { color: var(--muted); }
+  header nav a:hover, header nav a[aria-current="page"] { color: var(--ink); text-decoration: none; }
+  .hero { padding: 72px 0 12px; }
+  h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 18px; font-weight: 650; }
+  .lede { font-size: 19px; color: var(--muted); max-width: 620px; margin: 0; }
+  .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 44px 0 8px; }
+  .principle { border-top: 2px solid var(--accent); padding-top: 12px; }
+  .principle b { display: block; margin-bottom: 4px; }
+  .principle span { color: var(--muted); font-size: 15px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 56px 0 16px; font-weight: 600; }
+  .apps { display: grid; gap: 14px; }
+  .app {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 22px 22px 20px;
+  }
+  .app { position: relative; }
+  .app.linked { transition: border-color .15s, box-shadow .15s; }
+  .app.linked:hover, .app.linked:focus-within { border-color: var(--accent); box-shadow: 0 2px 12px var(--shadow); }
+  .app h3 a { color: inherit; text-decoration: none; }
+  .app h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+  .app h3 a:focus-visible { outline: none; }
+  .app h3 a:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .app .links a { position: relative; z-index: 1; }
+  .app .links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+  .app-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; margin-bottom: 6px; }
+  .app h3 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+  .tag { font-size: 12.5px; color: var(--accent); background: var(--accent-soft); padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+  .app p { margin: 0 0 12px; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  footer.wrap { margin-top: 72px; padding: 28px 20px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+  footer .stamp { flex-basis: 100%; font-size: 13px; }
+  footer .updates { flex-basis: 100%; }
+  footer .updates b { color: var(--ink); font-weight: 600; }
+  footer .updates span { display: block; }
+  @media (max-width: 430px) {
+    header nav { gap: 14px; font-size: 14px; }
+    .brand { gap: 9px; font-size: 17px; }
+  }
+  .cta { margin-top: 56px; background: var(--accent-soft); border-radius: 14px; padding: 24px; }
+  .cta h3 { margin: 0 0 6px; font-size: 20px; }
+  .cta p { margin: 0 0 12px; color: var(--muted); }
+  .button { display: inline-block; background: var(--accent); color: var(--bg) !important; padding: 10px 18px; border-radius: 10px; font-weight: 600; text-decoration: none !important; }
+  .testers { margin-top: 18px; }
+  .tester { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .tester:last-child { padding-bottom: 0; }
+  .tester b { display: block; }
+  .tester span { color: var(--muted); font-size: 15px; }
+  .tester .button { flex: none; white-space: nowrap; }
+  .button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 640px) {
+    .tester { flex-direction: column; align-items: stretch; }
+    .tester .button { text-align: center; white-space: normal; }
+  }
+  .entries { display: grid; gap: 14px; margin-top: 40px; }
+  .entry { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; scroll-margin-top: 16px; }
+  .entry:target { border-color: var(--accent); }
+  .entry .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+  .entry h3 { margin: 0 0 6px; font-size: 20px; letter-spacing: -0.01em; }
+  .entry h3 a { color: inherit; }
+  .entry p { margin: 0; color: var(--muted); }
+  @media (max-width: 430px) {
+    header .wrap { flex-wrap: wrap; row-gap: 10px; }
+  }
+  @media (max-width: 430px) {
+    header .wrap { flex-wrap: wrap; row-gap: 10px; }
+  }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: 0.02em; margin: 0 0 10px; }
+  .byline { color: var(--muted); font-size: 14px; margin: 18px 0 0; }
+  .note h2 { scroll-margin-top: 16px; }
+  .note h3 { font-size: 20px; letter-spacing: -0.01em; margin: 32px 0 8px; }
+  .note p, .note ul, .note ol { max-width: 700px; }
+  .note p { margin: 0 0 14px; }
+  .note li { margin-bottom: 8px; }
+  .note ul, .note ol { padding-left: 22px; margin: 0 0 14px; }
+  .note code { font: 0.88em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--accent-soft); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+  .note pre { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 0 0 16px; max-width: 100%; overflow-x: auto; font: 13.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; -webkit-overflow-scrolling: touch; }
+  .note pre.prompt { white-space: pre-wrap; font: inherit; font-size: 16px; color: var(--ink); border-left: 3px solid var(--accent); }
+  .note pre code { background: none; padding: 0; font: inherit; overflow-wrap: normal; }
+  .note .label { font-weight: 600; margin: 22px 0 6px; }
+  .note .aside { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; color: var(--muted); }
+  .scroll { overflow-x: auto; max-width: 100%; margin: 0 0 16px; -webkit-overflow-scrolling: touch; }
+  .figure { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 8px; margin: 22px 0; }
+  .figure svg { display: block; width: 100%; height: auto; font-family: inherit; }
+  .figure .tall { display: none; max-width: 380px; margin: 0 auto; }
+  .figure .t-accent { fill: var(--accent); } .figure .t-ink { fill: var(--ink); } .figure .t-muted { fill: var(--muted); } .figure .t-on { fill: var(--bg); }
+  .figure .solid { fill: var(--accent); } .figure .card { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; } .figure .arrow { stroke: var(--muted); stroke-width: 2; opacity: .55; }
+  table.cmp { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 15.5px; }
+  table.cmp th, table.cmp td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  table.cmp thead th { font-size: 14px; color: var(--ink); border-bottom: 2px solid var(--accent); }
+  table.cmp tbody th { font-weight: 600; white-space: nowrap; color: var(--ink); }
+  table.cmp td { color: var(--muted); }
+  @media (max-width: 640px) {
+    .figure .wide { display: none; }
+    .figure .tall { display: block; }
+    table.cmp { min-width: 0; font-size: 14px; }
+    table.cmp th, table.cmp td { padding: 8px 7px; }
+    table.cmp tbody th { white-space: normal; }
+    table.cmp thead th { font-size: 13px; }
+  }
+  .coming { color: var(--muted); padding-left: 22px; }
+  .coming li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap"><a class="brand" href="/"><svg class="mark" viewBox="0 0 116 100" aria-hidden="true"><path d="M0 0H20L50 36L80 0H100V72H80V30L50 66L20 30V100H0Z"/><path d="M26 43L46 67V82H116V100H26Z"/></svg>McVickar Labs</a><nav aria-label="Site"><a href="/products/">Products</a><a href="/news/">News</a><a href="/notes/">Notes</a><a href="mailto:testing@mcvickar.com">Contact</a></nav></div>
+  </header>
+
+  <main class="wrap">
+    <article class="note">
+    <section class="hero">
+      <p class="eyebrow"><a href="/notes/">A McVickar Labs working note</a></p>
+      <h1>Writing &amp; building a book with Claude + Claude Code</h1>
+      <p class="lede">The setup I've landed on for writing a book and turning it into publishable files — PDF, EPUB, DOCX — with Claude and Claude Code. Shared freely.</p>
+      <p class="byline">Jack McVickar · Version 1.0 · <time datetime="2026-12-10">December 10, 2026</time></p>
+    </section>
+
+    <h2 id="core-idea">The core idea: split "the editor" from "the hands"</h2>
+    <p>The single most useful thing I did was stop treating it as one chat. I run two roles:</p>
+    <ol>
+      <li><b>An editorial chat (the "book chat").</b> This is where thinking happens — deciding what a chapter is about, what goes where, what the through-lines are, what to cut. It reads my raw material and drafts prose. It never touches the build pipeline.</li>
+      <li><b>Claude Code (the "hands").</b> A terminal agent that lives in the folder where the manuscript files actually are. It runs the scripts, builds the EPUB/PDF/DOCX, searches my source archives, and commits changes. It doesn't make editorial calls.</li>
+    </ol>
+    <p>Keeping them separate stops the two jobs from stepping on each other, and it means the "source of truth" is always the files on disk, never a chat transcript. Chats are disposable; the repo is real. (If you want it even cleaner: keep the manuscript in a git repo so every build is reproducible and you can roll back.)</p>
+    <div class="figure">
+        <svg class="wide" viewBox="0 0 760 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dg-t dg-d">
+          <title id="dg-t">Two roles, one book</title>
+          <desc id="dg-d">You direct two roles. Claude, the editor, is a chat: it thinks through the book, drafts and edits the prose, decides what goes where, and reviews and corrects with you; no files, no builds, just judgment. Claude Code, the hands, is a terminal in your folder: it searches your source files, runs the build scripts, makes the PDF, EPUB and DOCX, and edits and commits the files; it does what it's told and makes no editorial calls. Both work on your files, the manuscript, which is the source of truth.</desc>
+          <text x="380" y="40" text-anchor="middle" font-size="22" font-weight="600" class="t-accent">Two roles, one book</text>
+          <text x="380" y="64" text-anchor="middle" font-size="12.5" class="t-muted">Split the thinking from the hands. Keep the files as the source of truth.</text>
+          <rect x="320" y="92" width="120" height="40" rx="20" class="solid"/>
+          <text x="380" y="117" text-anchor="middle" font-size="14" font-weight="600" letter-spacing="2" class="t-on">YOU</text>
+          <line x1="340" y1="132" x2="180" y2="170" class="arrow"/>
+          <line x1="420" y1="132" x2="580" y2="170" class="arrow"/>
+          <rect x="40" y="172" width="290" height="190" rx="10" class="card"/>
+          <text x="60" y="202" font-size="18" font-weight="600" class="t-accent">CLAUDE</text>
+          <text x="60" y="222" font-size="12" class="t-muted">the editor — a chat</text>
+          <text x="60" y="252" font-size="12.5" class="t-ink">• thinks through the book</text>
+          <text x="60" y="276" font-size="12.5" class="t-ink">• drafts &amp; edits the prose</text>
+          <text x="60" y="300" font-size="12.5" class="t-ink">• decides what goes where</text>
+          <text x="60" y="324" font-size="12.5" class="t-ink">• reviews &amp; corrects with you</text>
+          <text x="60" y="350" font-size="11" class="t-muted">(no files, no builds — just judgment)</text>
+          <rect x="430" y="172" width="290" height="190" rx="10" class="card"/>
+          <text x="450" y="202" font-size="18" font-weight="600" class="t-accent">CLAUDE CODE</text>
+          <text x="450" y="222" font-size="12" class="t-muted">the hands — a terminal in your folder</text>
+          <text x="450" y="252" font-size="12.5" class="t-ink">• searches your source files</text>
+          <text x="450" y="276" font-size="12.5" class="t-ink">• runs the build scripts</text>
+          <text x="450" y="300" font-size="12.5" class="t-ink">• makes the PDF / EPUB / DOCX</text>
+          <text x="450" y="324" font-size="12.5" class="t-ink">• edits &amp; commits the files</text>
+          <text x="450" y="350" font-size="11" class="t-muted">(does what it's told — no editorial calls)</text>
+          <line x1="185" y1="362" x2="300" y2="410" class="arrow"/>
+          <line x1="575" y1="362" x2="460" y2="410" class="arrow"/>
+          <rect x="150" y="412" width="460" height="64" rx="10" class="solid"/>
+          <text x="380" y="440" text-anchor="middle" font-size="15" font-weight="600" letter-spacing="1" class="t-on">YOUR FILES — the manuscript</text>
+          <text x="380" y="462" text-anchor="middle" font-size="11.5" class="t-on">the source of truth · chats are disposable, the files are real</text>
+        </svg>
+        <svg class="tall" viewBox="0 0 360 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dgt-t dgt-d">
+          <title id="dgt-t">Two roles, one book</title>
+          <desc id="dgt-d">You direct two roles. Claude, the editor, is a chat: it thinks through the book, drafts and edits the prose, decides what goes where, and reviews and corrects with you; no files, no builds, just judgment. Claude Code, the hands, is a terminal in your folder: it searches your source files, runs the build scripts, makes the PDF, EPUB and DOCX, and edits and commits the files; it does what it's told and makes no editorial calls. Both work on your files, the manuscript, which is the source of truth.</desc>
+          <text x="180" y="30" text-anchor="middle" font-size="20" font-weight="600" class="t-accent">Two roles, one book</text>
+          <text x="180" y="52" text-anchor="middle" font-size="12" class="t-muted">Split the thinking from the hands.</text>
+          <text x="180" y="68" text-anchor="middle" font-size="12" class="t-muted">Keep the files as the source of truth.</text>
+          <rect x="10" y="86" width="110" height="38" rx="19" class="solid"/>
+          <text x="65" y="110" text-anchor="middle" font-size="14" font-weight="600" letter-spacing="2" class="t-on">YOU</text>
+          <line x1="28" y1="124" x2="28" y2="520" class="arrow"/>
+          <line x1="28" y1="228" x2="52" y2="228" class="arrow"/>
+          <line x1="28" y1="418" x2="52" y2="418" class="arrow"/>
+          <rect x="52" y="142" width="298" height="172" rx="10" class="card"/>
+          <text x="70" y="170" font-size="17" font-weight="600" class="t-accent">CLAUDE</text>
+          <text x="70" y="189" font-size="12.5" class="t-muted">the editor — a chat</text>
+          <text x="70" y="215" font-size="13.5" class="t-ink">• thinks through the book</text>
+          <text x="70" y="237" font-size="13.5" class="t-ink">• drafts &amp; edits the prose</text>
+          <text x="70" y="259" font-size="13.5" class="t-ink">• decides what goes where</text>
+          <text x="70" y="281" font-size="13.5" class="t-ink">• reviews &amp; corrects with you</text>
+          <text x="70" y="302" font-size="11.5" class="t-muted">(no files, no builds — just judgment)</text>
+          <rect x="52" y="332" width="298" height="172" rx="10" class="card"/>
+          <text x="70" y="360" font-size="17" font-weight="600" class="t-accent">CLAUDE CODE</text>
+          <text x="70" y="379" font-size="12.5" class="t-muted">the hands — a terminal in your folder</text>
+          <text x="70" y="405" font-size="13.5" class="t-ink">• searches your source files</text>
+          <text x="70" y="427" font-size="13.5" class="t-ink">• runs the build scripts</text>
+          <text x="70" y="449" font-size="13.5" class="t-ink">• makes the PDF / EPUB / DOCX</text>
+          <text x="70" y="471" font-size="13.5" class="t-ink">• edits &amp; commits the files</text>
+          <text x="70" y="492" font-size="11.5" class="t-muted">(does what it's told — no editorial calls)</text>
+          <line x1="130" y1="504" x2="130" y2="520" class="arrow"/>
+          <line x1="270" y1="504" x2="270" y2="520" class="arrow"/>
+          <rect x="10" y="520" width="340" height="72" rx="10" class="solid"/>
+          <text x="180" y="546" text-anchor="middle" font-size="14" font-weight="600" letter-spacing="1" class="t-on">YOUR FILES — the manuscript</text>
+          <text x="180" y="565" text-anchor="middle" font-size="11.5" class="t-on">the source of truth</text>
+          <text x="180" y="581" text-anchor="middle" font-size="11.5" class="t-on">chats are disposable, the files are real</text>
+        </svg>
+    </div>
+
+    <p class="label" id="at-a-glance">At a glance — Claude vs Claude Code:</p>
+    <div class="scroll">
+    <table class="cmp">
+      <thead><tr><td></td><th scope="col">Claude (the chat)</th><th scope="col">Claude Code (the terminal)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">What it is</th><td>a conversation</td><td>a command-line agent that lives in your project folder</td></tr>
+        <tr><th scope="row">What it's for</th><td>thinking, drafting, editing, deciding</td><td>searching files, running scripts, building the book, committing</td></tr>
+        <tr><th scope="row">Where it runs</th><td>anywhere — web, desktop, phone</td><td>in the folder where your files actually are</td></tr>
+        <tr><th scope="row">Rule of thumb</th><td>"help me figure out what to write"</td><td>"go do the thing to the files"</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>You can do everything inside Claude Code alone — but keeping an editorial chat separate from the hands keeps each one focused on its job.</p>
+    <p class="aside">When you grab your own screenshots, crop out anything private first: names, sensitive chapter titles, private file paths. The build/terminal moments are the safest to show, since they're all mechanics and no story.</p>
+
+    <h2 id="workflow">The workflow, start to finish</h2>
+    <p><b>1. Capture raw material cheaply.</b> I dictate — voice memos / a voice-journal app — and transcribe to text. The point is to get thoughts down without friction; you clean them up later. Those transcripts become the source the book is written from. (You don't have to do voice; any pile of notes, emails, or old journals works. The principle is: feed it real raw material, not a blank page.)</p>
+    <p><b>2. Draft one chapter at a time.</b> I give the editorial chat the relevant source for one chapter, and ask it to draft in my voice. Not the whole book at once — one unit, reviewed, before the next. Draft first, then react.</p>
+    <p><b>3. Review and correct — out loud.</b> I read the draft (or have it read to me) and correct facts, tone, and anything that isn't me. This is 80% of the work. The model is good at prose and structure; only you know what's true and what sounds like you.</p>
+    <p><b>4. Fact-check anything you'll present as real.</b> If a chapter quotes a real message, email, document, or figure, I confirm it verbatim against the source before it's allowed to stand (more on this below). This is the part most people skip and shouldn't.</p>
+    <p><b>5. Build.</b> When a batch of chapters is solid, Claude Code runs a script that turns the markdown into the actual files — PDF to read, EPUB/DOCX to publish.</p>
+    <p><b>6. Repeat.</b> Batch your edits, then rebuild — don't rebuild after every tiny change.</p>
+
+    <h2 id="accuracy">The accuracy discipline (this is the part worth stealing)</h2>
+    <p>If your book quotes real things — texts, emails, records, numbers — adopt one simple convention and it will save you:</p>
+    <ul>
+      <li><b>Italics = remembered or reconstructed.</b> "Roughly what was said." You're not claiming it's word-for-word.</li>
+      <li><b>A set-apart block quote = verbatim and provable.</b> Reproduced exactly, with its date and source, because you checked it against the original.</li>
+    </ul>
+    <p>Then make it a rule: <b>nothing goes in a box until it's been confirmed against the source.</b> When I had Claude Code search my own archives for the exact wording of things I'd quoted from memory, it repeatedly found that (a) I'd misremembered the wording, the date, or the time, and once (b) I'd "quoted" something that wasn't in the record at all — a vivid line that felt real and never happened. Catching that before publishing is the whole game, especially for anything someone might later contest.</p>
+    <p>Two habits that come out of this:</p>
+    <ul>
+      <li><b>Check memory against the record, and show your work.</b> When the record corrected my memory (e.g., a message I'd remembered from the middle of the night was actually sent hours earlier), I left the correction in the book rather than quietly fixing it — it makes the narrator more trustworthy, not less.</li>
+      <li><b>Own your own part.</b> If the record shows you weren't a saint either, put that in. A one-sided account reads as an argument; an honest one reads as a record. (This also protects you if the material is ever disputed.)</li>
+    </ul>
+
+    <h2 id="toolchain">The build toolchain</h2>
+    <p>You write in Markdown (plain text with light formatting). Everything downstream converts from that. Here are the three paths I use; pick based on what you need.</p>
+    <h3>A. Reader PDF — Markdown → styled HTML → WeasyPrint</h3>
+    <p>My default for "a nice PDF to read and share."</p>
+    <pre><code>pip install weasyprint markdown</code></pre>
+    <p>A self-contained Python script reads the chapter files, wraps them in one HTML document with inline CSS, and writes a book-sized PDF with a cover, part dividers, and page numbers. A genericized version is <a href="#appendix">at the bottom of this page</a> — adapt the chapter list and styling.</p>
+    <p>Why WeasyPrint: it's just Python + CSS, no browser or LaTeX, and it handles book niceties (trim size, margins, page numbers, keeping a quote from splitting across a page) cleanly.</p>
+    <h3>B. EPUB + DOCX — pandoc</h3>
+    <p>For actual e-publishing (Apple Books, Kindle/KDP) you want EPUB, and for anyone who wants a Word file, DOCX. Both come from pandoc (<code>brew install pandoc</code>), one command each:</p>
+    <pre><code>pandoc manuscript.md -o book.epub --css=epub.css --toc --metadata title="Your Title"</code></pre>
+    <pre><code>pandoc manuscript.md -o book.docx --reference-doc=reference.docx</code></pre>
+    <ul>
+      <li><code>epub.css</code> controls e-book typography (justified text, first-line indents, an accent color on headings, <code>hyphens: none</code> on headings so chapter titles don't break mid-word).</li>
+      <li><code>reference.docx</code> is a Word file whose styles pandoc copies — make one once, reuse forever.</li>
+      <li><b>Apple Books gotcha:</b> if "Read Aloud" / accessibility matters, do <b>not</b> pass <code>--section-divs</code> to the EPUB build — it breaks Read Aloud in Apple Books. (Learned that one the hard way.)</li>
+      <li>EPUB reflows to the reader's font size — ideal for phones/tablets. That's usually what you want people reading on.</li>
+    </ul>
+    <h3>C. Headless-Chrome PDF — the "render it exactly like a web page" option</h3>
+    <p>If your pages have complex layout (inline images, special colored callout boxes, a landscape fold-out), rendering the HTML with headless Chrome and printing to PDF is the most faithful:</p>
+    <pre><code>"Google Chrome" --headless --disable-gpu --no-pdf-header-footer \
+  --print-to-pdf=book.pdf "file://$PWD/book.html"</code></pre>
+    <p>Chrome won't stamp page numbers, so I add them afterward with a tiny Python pass (<code>pypdf</code> + <code>reportlab</code>) that draws a muted number at the bottom of each page.</p>
+    <h3>Which to use</h3>
+    <ul>
+      <li><b>EPUB</b> if people will read it in Apple Books / Kindle (reflowable, best on phones/tablets) → pandoc.</li>
+      <li><b>PDF</b> if you want a fixed, print-like file to email or post → WeasyPrint (or Chrome for heavy layouts).</li>
+      <li><b>DOCX</b> if someone needs to edit it in Word → pandoc.</li>
+    </ul>
+
+    <h2 id="windows">Running it on Windows</h2>
+    <p>I built all of this on a Mac, but the pipeline isn't Mac-specific — it's Markdown, Python, and pandoc, which all run on Windows. Setup notes for a Windows user (verify the install commands against the current docs, since they change — links below):</p>
+    <p><b>Claude Code itself runs natively on 64-bit Windows.</b> Install from PowerShell (no admin needed):</p>
+    <pre><code>irm https://claude.ai/install.ps1 | iex</code></pre>
+    <p>Then <code>claude --version</code> to confirm, and <code>claude</code> to log in. (Current command + the CMD variant: <a href="https://code.claude.com/docs/en/setup">code.claude.com/docs/en/setup</a>.)</p>
+    <p><b>Install Git for Windows</b> (<a href="https://git-scm.com/">git-scm.com</a>) — Claude Code uses its Git Bash to run shell (<code>.sh</code>) scripts; without it, it falls back to PowerShell.</p>
+    <p><b>Terminal:</b> use <b>Windows Terminal + PowerShell</b> to run Claude and the Python/pandoc steps, and <b>Git Bash</b> for the <code>.sh</code> build scripts. Run scripts as <code>bash build.sh</code> — there's no <code>chmod</code> / <code>./script.sh</code> like on a Mac.</p>
+    <p><b>The build tools:</b></p>
+    <ul>
+      <li><b>Python</b> from <a href="https://www.python.org/">python.org</a> (tick "Add python.exe to PATH"), then turn off the Windows Store "app execution alias" for Python so <code>python</code> runs the real one.</li>
+      <li><b>pandoc</b> (EPUB/DOCX) is painless: <code>winget install JohnMacFarlane.Pandoc</code>, then <code>pandoc --version</code>.</li>
+      <li><b>WeasyPrint</b> (the PDF path) has the one Windows wrinkle: it needs the Pango system library, which <code>pip</code> won't install. The current fix is MSYS2 — install it, run <code>pacman -S mingw-w64-ucrt-x86_64-pango</code> in the MSYS2 UCRT64 shell, then <code>pip install weasyprint</code> in a 64-bit Python virtual environment.</li>
+    </ul>
+    <p><b>The easy button:</b> if WeasyPrint fights you on native Windows, install <b>WSL 2</b> (Windows Subsystem for Linux). It gives you a real Linux environment where <code>apt</code> installs WeasyPrint's dependencies cleanly, and the entire pipeline then behaves exactly like it does on a Mac. For a book build that's mostly Python + pandoc, WSL 2 is the smoothest path.</p>
+    <p><b>Two gotchas moving scripts from Mac to Windows:</b> swap any hardcoded Mac paths (e.g. <code>/opt/homebrew/bin/pandoc</code> → just <code>pandoc</code>), and run <code>git config --global core.autocrlf input</code> so Windows line-endings don't break shell scripts.</p>
+    <p class="aside">Short version: native Windows + Git Bash is the closest match to the Mac experience; WSL 2 is the smoothest if the build gives you trouble, because it's Linux underneath. Either works.</p>
+    <p class="aside">Docs to check the day you set up: <a href="https://code.claude.com/docs/en/setup">code.claude.com/docs/en/setup</a> and <a href="https://doc.courtbouillon.org/weasyprint/stable/first_steps.html">doc.courtbouillon.org/weasyprint/stable/first_steps.html</a>.</p>
+
+    <h2 id="prompts">Prompts you can copy</h2>
+    <p class="label">Start a chapter:</p>
+    <pre class="prompt">You're my editor. Here's the raw material for one chapter [paste notes/transcript]. Draft it in my voice — honest, plain, no clichés. First person. Flag anything you're unsure is true so I can confirm it. Don't start other chapters.</pre>
+    <p class="label">Fact-check a quote before it's allowed to stand:</p>
+    <pre class="prompt">Before we present this as a real quote, confirm it word-for-word against [the source file / my archive]. Give me the exact text, the date, and where it's from. If it's a paraphrase with no single matching source, say so and we'll mark it as remembered, not verbatim.</pre>
+    <p class="label">Find what's missing:</p>
+    <pre class="prompt">Read my source material and my current chapter list. Tell me what book-worthy material is in the source that isn't in any chapter yet — grouped as "new chapters" vs "add to an existing chapter," with where each belongs.</pre>
+    <p class="label">Generate / adapt a build script:</p>
+    <pre class="prompt">Write me a Python script using WeasyPrint that reads these Markdown chapter files in this order [list], wraps them in one 6×9-inch PDF with a cover image, part-divider pages, a serif body font, justified text, and centered page numbers. Keep block-quote exhibits from splitting across pages.</pre>
+    <p class="label">Build the e-book:</p>
+    <pre class="prompt">Build the EPUB and DOCX from manuscript.md with pandoc. Use epub.css for the EPUB. Do NOT pass --section-divs (it breaks Apple Books Read Aloud). Confirm the table of contents renders.</pre>
+    <p class="label">Normalize formatting across the book:</p>
+    <pre class="prompt">Sweep every chapter for inline quotes that are actually real, provable messages but aren't yet set as verbatim exhibit blocks. List them per chapter so I can confirm them, then box the confirmed ones. Don't box anything that's just remembered or reconstructed.</pre>
+
+    <h2 id="tips">A few hard-won tips</h2>
+    <ul>
+      <li><b>Files are truth, chat is scratch.</b> Decisions live in the manuscript and a short "handoff" notes file, not in a conversation you'll lose.</li>
+      <li><b>Batch edits, then build.</b> Don't regenerate the whole book after every sentence.</li>
+      <li><b>One job to the terminal at a time.</b> Give Claude Code a single, clear task; don't bundle unrelated changes.</li>
+      <li><b>Keep a running "to fix at finalize" list</b> — stray real names to anonymize, dates to confirm, figures pending a check. Don't let them float in your head.</li>
+      <li><b>If you anonymize anyone, make it absolute and lint for it</b> — one slipped real name undoes the whole protection. You can have the build fail if a real name appears.</li>
+      <li><b>Decide your trim size early</b> (6×9 and 5.5×8.5 are common for memoir/nonfiction). For EPUB it doesn't matter (it reflows).</li>
+    </ul>
+
+    <h2 id="appendix">Appendix: a minimal WeasyPrint build script to adapt</h2>
+    <pre><code># build_pdf.py — Markdown chapters -&gt; one styled 6x9 PDF
+# pip install weasyprint markdown
+import markdown
+from pathlib import Path
+from weasyprint import HTML
+
+BASE = Path(".")        # folder with your chapter .md files
+COVER = "cover.png"     # a 6x9 cover image (optional)
+OUT = "book.pdf"
+
+# List your files in reading order. "part" rows render a divider page.
+PLAN = [
+    ("PART ONE", "part", None),
+    (None, "chapter", "ch-01.md"),
+    (None, "chapter", "ch-02.md"),
+    ("PART TWO", "part", None),
+    (None, "chapter", "ch-03.md"),
+]
+
+def body_of(md_path):
+    text = Path(md_path).read_text(encoding="utf-8")
+    return markdown.markdown(text, extensions=["extra", "sane_lists"])
+
+chunks = []
+for label, kind, f in PLAN:
+    if kind == "part":
+        chunks.append(f'&lt;div class="part"&gt;&lt;div class="parttitle"&gt;{label}&lt;/div&gt;&lt;/div&gt;')
+    else:
+        chunks.append(f'&lt;section class="chapter"&gt;{body_of(BASE / f)}&lt;/section&gt;')
+
+CSS = """
+@page { size: 6in 9in; margin: 0.85in 0.8in 0.9in;
+        @bottom-center { content: counter(page); font: 9pt Georgia; color:#888; } }
+@page cover { margin: 0; @bottom-center { content: none; } }
+@page part { @bottom-center { content: none; } }
+html { font: 11.5pt/1.5 Georgia, "Times New Roman", serif; color:#1a1a1a; }
+.coverpage { page: cover; }
+.coverpage img { width: 6in; height: 9in; object-fit: cover; }
+.part { page: part; height: 7in; display:flex; align-items:center; justify-content:center; }
+.parttitle { font-size: 20pt; letter-spacing: 2px; color:#2c4a7c;
+             border-top:2px solid #2c4a7c; border-bottom:2px solid #2c4a7c; padding:18px; }
+.chapter { page-break-before: always; }
+h1 { color:#2c4a7c; font-size:22pt; font-weight:normal; }
+p { text-align: justify; margin: 0 0 9pt; }
+hr { border:none; } hr:after { content:"* * *"; display:block; text-align:center; color:#2c4a7c; }
+/* verbatim exhibit blocks — and keep them from splitting across a page */
+blockquote { background:#f4f6fa; border-left:3px solid #2c4a7c; padding:8pt 12pt;
+             font-size:10pt; break-inside: avoid; }
+"""
+
+cover_html = f'&lt;div class="coverpage"&gt;&lt;img src="{COVER}"&gt;&lt;/div&gt;' if Path(BASE/COVER).exists() else ""
+doc = f"&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset='utf-8'&gt;&lt;style&gt;{CSS}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;{cover_html}{''.join(chunks)}&lt;/body&gt;&lt;/html&gt;"
+HTML(string=doc, base_url=str(BASE)).write_pdf(OUT)
+print("wrote", OUT)</code></pre>
+    <p>Run it with <code>python build_pdf.py</code>. Swap in your own chapter list, cover, fonts, and accent color. That same HTML (minus the <code>@page</code> rules) is what you'd hand to pandoc or Chrome for the EPUB/other paths.</p>
+    <p>That's the whole setup. The tooling is simple on purpose — the hard part is the writing and the honesty, and that part's still yours.</p>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 McVickar Labs, LLC</span>
+    <span><a href="/">McVickar Labs</a> · <a href="mailto:testing@mcvickar.com">testing@mcvickar.com</a></span>
+    <span class="updates"><b>Get updates</b><span><a href="/feed.xml">Follow the feed</a> · Works in most news and mail apps.</span><span><a href="mailto:testing@mcvickar.com?subject=Send%20me%20updates&amp;body=Which%20products%3A%20(all%20%2F%20Divorce%20Discovery%20Assistant%20%2F%20PJ%20Journal%20%2F%20PJ%20Talk)%0D%0A">Email me updates</a> · We'll email you when something ships. No tracking, and one reply stops it.</span></span>
+    <span class="stamp">Last updated <time datetime="2026-12-10">December 10, 2026</time></span>
+  </footer>
+</body>
+</html>

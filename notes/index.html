@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working notes · McVickar Labs</title>
+<meta name="description" content="Free guides to how we work at McVickar Labs: what we use, what we learned, what we'd do again. Shared freely.">
+<meta property="og:title" content="Working notes · McVickar Labs">
+<meta property="og:description" content="Free guides to how we work at McVickar Labs: what we use, what we learned, what we'd do again. Shared freely.">
+<meta property="og:url" content="https://mcvickarlabs.com/notes/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://mcvickarlabs.com/notes/">
+<link rel="alternate" type="application/atom+xml" title="McVickar Labs: what's new" href="/feed.xml">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://mcvickarlabs.com/icon-512.png">
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --ink: #1c1c1e;
+    --muted: #5f6368;
+    --line: #e3e1db;
+    --accent: #2f5d50;
+    --accent-soft: #e6efeb;
+    --shadow: rgba(0, 0, 0, 0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141515;
+      --surface: #1c1d1e;
+      --ink: #ececea;
+      --muted: #a2a5a8;
+      --line: #2c2e30;
+      --accent: #8cc3b0;
+      --accent-soft: #1f2b27;
+      --shadow: rgba(0, 0, 0, 0.5);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .brand { color: var(--ink); text-decoration: none !important; display: flex; align-items: center; gap: 12px; font-weight: 600; letter-spacing: -0.01em; font-size: 18px; }
+  .mark { width: 35px; height: 30px; fill: var(--accent); flex: none; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  header nav { display: flex; gap: 22px; font-size: 15px; white-space: nowrap; }
+  header nav a { color: var(--muted); }
+  header nav a:hover, header nav a[aria-current="page"] { color: var(--ink); text-decoration: none; }
+  .hero { padding: 72px 0 12px; }
+  h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 18px; font-weight: 650; }
+  .lede { font-size: 19px; color: var(--muted); max-width: 620px; margin: 0; }
+  .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 44px 0 8px; }
+  .principle { border-top: 2px solid var(--accent); padding-top: 12px; }
+  .principle b { display: block; margin-bottom: 4px; }
+  .principle span { color: var(--muted); font-size: 15px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 56px 0 16px; font-weight: 600; }
+  .apps { display: grid; gap: 14px; }
+  .app {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 22px 22px 20px;
+  }
+  .app { position: relative; }
+  .app.linked { transition: border-color .15s, box-shadow .15s; }
+  .app.linked:hover, .app.linked:focus-within { border-color: var(--accent); box-shadow: 0 2px 12px var(--shadow); }
+  .app h3 a { color: inherit; text-decoration: none; }
+  .app h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+  .app h3 a:focus-visible { outline: none; }
+  .app h3 a:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .app .links a { position: relative; z-index: 1; }
+  .app .links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+  .app-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; margin-bottom: 6px; }
+  .app h3 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+  .tag { font-size: 12.5px; color: var(--accent); background: var(--accent-soft); padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+  .app p { margin: 0 0 12px; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  footer.wrap { margin-top: 72px; padding: 28px 20px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+  footer .stamp { flex-basis: 100%; font-size: 13px; }
+  footer .updates { flex-basis: 100%; }
+  footer .updates b { color: var(--ink); font-weight: 600; }
+  footer .updates span { display: block; }
+  @media (max-width: 430px) {
+    header nav { gap: 14px; font-size: 14px; }
+    .brand { gap: 9px; font-size: 17px; }
+  }
+  .cta { margin-top: 56px; background: var(--accent-soft); border-radius: 14px; padding: 24px; }
+  .cta h3 { margin: 0 0 6px; font-size: 20px; }
+  .cta p { margin: 0 0 12px; color: var(--muted); }
+  .button { display: inline-block; background: var(--accent); color: var(--bg) !important; padding: 10px 18px; border-radius: 10px; font-weight: 600; text-decoration: none !important; }
+  .testers { margin-top: 18px; }
+  .tester { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .tester:last-child { padding-bottom: 0; }
+  .tester b { display: block; }
+  .tester span { color: var(--muted); font-size: 15px; }
+  .tester .button { flex: none; white-space: nowrap; }
+  .button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 640px) {
+    .tester { flex-direction: column; align-items: stretch; }
+    .tester .button { text-align: center; white-space: normal; }
+  }
+  .entries { display: grid; gap: 14px; margin-top: 40px; }
+  .entry { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; scroll-margin-top: 16px; }
+  .entry:target { border-color: var(--accent); }
+  .entry .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+  .entry h3 { margin: 0 0 6px; font-size: 20px; letter-spacing: -0.01em; }
+  .entry h3 a { color: inherit; }
+  .entry p { margin: 0; color: var(--muted); }
+  @media (max-width: 430px) {
+    header .wrap { flex-wrap: wrap; row-gap: 10px; }
+  }
+  @media (max-width: 430px) {
+    header .wrap { flex-wrap: wrap; row-gap: 10px; }
+  }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: 0.02em; margin: 0 0 10px; }
+  .byline { color: var(--muted); font-size: 14px; margin: 18px 0 0; }
+  .note h2 { scroll-margin-top: 16px; }
+  .note h3 { font-size: 20px; letter-spacing: -0.01em; margin: 32px 0 8px; }
+  .note p, .note ul, .note ol { max-width: 700px; }
+  .note p { margin: 0 0 14px; }
+  .note li { margin-bottom: 8px; }
+  .note ul, .note ol { padding-left: 22px; margin: 0 0 14px; }
+  .note code { font: 0.88em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--accent-soft); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+  .note pre { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 0 0 16px; max-width: 100%; overflow-x: auto; font: 13.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; -webkit-overflow-scrolling: touch; }
+  .note pre.prompt { white-space: pre-wrap; font: inherit; font-size: 16px; color: var(--ink); border-left: 3px solid var(--accent); }
+  .note pre code { background: none; padding: 0; font: inherit; overflow-wrap: normal; }
+  .note .label { font-weight: 600; margin: 22px 0 6px; }
+  .note .aside { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; color: var(--muted); }
+  .scroll { overflow-x: auto; max-width: 100%; margin: 0 0 16px; -webkit-overflow-scrolling: touch; }
+  .figure { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 8px; margin: 22px 0; }
+  .figure svg { display: block; width: 100%; height: auto; font-family: inherit; }
+  .figure .tall { display: none; max-width: 380px; margin: 0 auto; }
+  .figure .t-accent { fill: var(--accent); } .figure .t-ink { fill: var(--ink); } .figure .t-muted { fill: var(--muted); } .figure .t-on { fill: var(--bg); }
+  .figure .solid { fill: var(--accent); } .figure .card { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; } .figure .arrow { stroke: var(--muted); stroke-width: 2; opacity: .55; }
+  table.cmp { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 15.5px; }
+  table.cmp th, table.cmp td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  table.cmp thead th { font-size: 14px; color: var(--ink); border-bottom: 2px solid var(--accent); }
+  table.cmp tbody th { font-weight: 600; white-space: nowrap; color: var(--ink); }
+  table.cmp td { color: var(--muted); }
+  @media (max-width: 640px) {
+    .figure .wide { display: none; }
+    .figure .tall { display: block; }
+    table.cmp { min-width: 0; font-size: 14px; }
+    table.cmp th, table.cmp td { padding: 8px 7px; }
+    table.cmp tbody th { white-space: normal; }
+    table.cmp thead th { font-size: 13px; }
+  }
+  .coming { color: var(--muted); padding-left: 22px; }
+  .coming li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap"><a class="brand" href="/"><svg class="mark" viewBox="0 0 116 100" aria-hidden="true"><path d="M0 0H20L50 36L80 0H100V72H80V30L50 66L20 30V100H0Z"/><path d="M26 43L46 67V82H116V100H26Z"/></svg>McVickar Labs</a><nav aria-label="Site"><a href="/products/">Products</a><a href="/news/">News</a><a href="/notes/" aria-current="page">Notes</a><a href="mailto:testing@mcvickar.com">Contact</a></nav></div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Working notes</h1>
+      <p class="lede">Free guides to how we work: what we use, what we learned, what we'd do again. Shared freely.</p>
+    </section>
+
+    <section class="entries">
+      <article class="entry" id="writing-a-book-with-claude">
+        <p class="meta"><time datetime="2026-12-10">December 10, 2026</time></p>
+        <h3><a href="/notes/writing-a-book-with-claude/">Writing &amp; building a book with Claude + Claude Code</a></h3>
+        <p>The setup I've landed on for writing a book and turning it into publishable files — PDF, EPUB, DOCX — with Claude and Claude Code. Shared freely.</p>
+      </article>
+    </section>
+
+    <h2>Coming</h2>
+    <ul class="coming">
+      <li>Building apps with Claude and Claude Code</li>
+      <li>Testing without fooling yourself</li>
+    </ul>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 McVickar Labs, LLC</span>
+    <span><a href="/">McVickar Labs</a> · <a href="mailto:testing@mcvickar.com">testing@mcvickar.com</a></span>
+    <span class="updates"><b>Get updates</b><span><a href="/feed.xml">Follow the feed</a> · Works in most news and mail apps.</span><span><a href="mailto:testing@mcvickar.com?subject=Send%20me%20updates&amp;body=Which%20products%3A%20(all%20%2F%20Divorce%20Discovery%20Assistant%20%2F%20PJ%20Journal%20%2F%20PJ%20Talk)%0D%0A">Email me updates</a> · We'll email you when something ships. No tracking, and one reply stops it.</span></span>
+    <span class="stamp">Last updated <time datetime="2026-12-10">December 10, 2026</time></span>
+  </footer>
+</body>
+</html>
