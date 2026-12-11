@@ -5,8 +5,16 @@
   <subtitle>Releases, betas and site updates from McVickar Labs.</subtitle>
   <link rel="self" type="application/atom+xml" href="https://mcvickarlabs.com/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://mcvickarlabs.com/news/"/>
-  <updated>2026-12-10T12:00:00-06:00</updated>
+  <updated>2026-12-10T18:00:00-06:00</updated>
   <author><name>McVickar Labs</name></author>
+  <entry>
+    <id>https://mcvickarlabs.com/news/#2026-12-10-three-more-notes</id>
+    <title>Three more free working notes: building apps with Claude, testing, and sharing one Mac</title>
+    <link rel="alternate" type="text/html" href="https://mcvickarlabs.com/notes/"/>
+    <updated>2026-12-10T18:00:00-06:00</updated>
+    <category term="Working notes"/>
+    <summary>Three more working notes are up: how one person builds apps with a Claude chat as the architect and Claude Code as the hands, the testing rules behind an app where a wrong number is worse than no number, and how several projects share one Mac for their test runs.</summary>
+  </entry>
   <entry>
     <id>https://mcvickarlabs.com/news/#2026-12-10-note-book-with-claude</id>
     <title>Free guide: writing and building a book with Claude</title>

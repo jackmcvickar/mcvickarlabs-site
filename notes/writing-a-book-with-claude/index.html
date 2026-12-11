@@ -153,6 +153,13 @@
     table.cmp tbody th { white-space: normal; }
     table.cmp thead th { font-size: 13px; }
   }
+  .figure .hi { fill: var(--accent); }
+  .figure .lbl { fill: var(--muted); font-size: 12px; }
+  .figure .flow { stroke: var(--muted); stroke-width: 2; fill: none; opacity: .6; }
+  .figure .head { fill: var(--muted); opacity: .6; }
+  table.cmp tbody th code { white-space: nowrap; overflow-wrap: normal; }
+  table.cmp.four { min-width: 640px; }
+  @media (max-width: 640px) { table.cmp.four { min-width: 600px; } }
   .coming { color: var(--muted); padding-left: 22px; }
   .coming li { margin-bottom: 6px; }
 </style>

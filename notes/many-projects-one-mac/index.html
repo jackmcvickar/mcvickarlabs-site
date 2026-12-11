@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Many projects, one Mac: sharing the screen between test runs · McVickar Labs</title>
+<meta name="description" content="A McVickar Labs working note. How several apps, each with its own Claude Code session, share one Mac without their tests trampling each other. Shared freely.">
+<meta property="og:title" content="Many projects, one Mac: sharing the screen between test runs">
+<meta property="og:description" content="A McVickar Labs working note. How several apps, each with its own Claude Code session, share one Mac without their tests trampling each other. Shared freely.">
+<meta property="og:url" content="https://mcvickarlabs.com/notes/many-projects-one-mac/">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://mcvickarlabs.com/notes/many-projects-one-mac/">
+<link rel="alternate" type="application/atom+xml" title="McVickar Labs: what's new" href="/feed.xml">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://mcvickarlabs.com/icon-512.png">
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --ink: #1c1c1e;
+    --muted: #5f6368;
+    --line: #e3e1db;
+    --accent: #2f5d50;
+    --accent-soft: #e6efeb;
+    --shadow: rgba(0, 0, 0, 0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141515;
+      --surface: #1c1d1e;
+      --ink: #ececea;
+      --muted: #a2a5a8;
+      --line: #2c2e30;
+      --accent: #8cc3b0;
+      --accent-soft: #1f2b27;
+      --shadow: rgba(0, 0, 0, 0.5);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .brand { color: var(--ink); text-decoration: none !important; display: flex; align-items: center; gap: 12px; font-weight: 600; letter-spacing: -0.01em; font-size: 18px; }
+  .mark { width: 35px; height: 30px; fill: var(--accent); flex: none; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  header nav { display: flex; gap: 22px; font-size: 15px; white-space: nowrap; }
+  header nav a { color: var(--muted); }
+  header nav a:hover, header nav a[aria-current="page"] { color: var(--ink); text-decoration: none; }
+  .hero { padding: 72px 0 12px; }
+  h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 18px; font-weight: 650; }
+  .lede { font-size: 19px; color: var(--muted); max-width: 620px; margin: 0; }
+  .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 44px 0 8px; }
+  .principle { border-top: 2px solid var(--accent); padding-top: 12px; }
+  .principle b { display: block; margin-bottom: 4px; }
+  .principle span { color: var(--muted); font-size: 15px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 56px 0 16px; font-weight: 600; }
+  .apps { display: grid; gap: 14px; }
+  .app {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 22px 22px 20px;
+  }
+  .app { position: relative; }
+  .app.linked { transition: border-color .15s, box-shadow .15s; }
+  .app.linked:hover, .app.linked:focus-within { border-color: var(--accent); box-shadow: 0 2px 12px var(--shadow); }
+  .app h3 a { color: inherit; text-decoration: none; }
+  .app h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+  .app h3 a:focus-visible { outline: none; }
+  .app h3 a:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .app .links a { position: relative; z-index: 1; }
+  .app .links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+  .app-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; margin-bottom: 6px; }
+  .app h3 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+  .tag { font-size: 12.5px; color: var(--accent); background: var(--accent-soft); padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+  .app p { margin: 0 0 12px; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  footer.wrap { margin-top: 72px; padding: 28px 20px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+  footer .stamp { flex-basis: 100%; font-size: 13px; }
+  footer .updates { flex-basis: 100%; }
+  footer .updates b { color: var(--ink); font-weight: 600; }
+  footer .updates span { display: block; }
+  @media (max-width: 430px) {
+    header nav { gap: 14px; font-size: 14px; }
+    .brand { gap: 9px; font-size: 17px; }
+  }
+  .cta { margin-top: 56px; background: var(--accent-soft); border-radius: 14px; padding: 24px; }
+  .cta h3 { margin: 0 0 6px; font-size: 20px; }
+  .cta p { margin: 0 0 12px; color: var(--muted); }
+  .button { display: inline-block; background: var(--accent); color: var(--bg) !important; padding: 10px 18px; border-radius: 10px; font-weight: 600; text-decoration: none !important; }
+  .testers { margin-top: 18px; }
+  .tester { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .tester:last-child { padding-bottom: 0; }
+  .tester b { display: block; }
+  .tester span { color: var(--muted); font-size: 15px; }
+  .tester .button { flex: none; white-space: nowrap; }
+  .button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 640px) {
+    .tester { flex-direction: column; align-items: stretch; }
+    .tester .button { text-align: center; white-space: normal; }
+  }
+  .entries { display: grid; gap: 14px; margin-top: 40px; }
+  .entry { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; scroll-margin-top: 16px; }
+  .entry:target { border-color: var(--accent); }
+  .entry .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+  .entry h3 { margin: 0 0 6px; font-size: 20px; letter-spacing: -0.01em; }
+  .entry h3 a { color: inherit; }
+  .entry p { margin: 0; color: var(--muted); }
+  @media (max-width: 430px) {
+    header .wrap { flex-wrap: wrap; row-gap: 10px; }
+  }
+  @media (max-width: 430px) {
+    header .wrap { flex-wrap: wrap; row-gap: 10px; }
+  }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: 0.02em; margin: 0 0 10px; }
+  .byline { color: var(--muted); font-size: 14px; margin: 18px 0 0; }
+  .note h2 { scroll-margin-top: 16px; }
+  .note h3 { font-size: 20px; letter-spacing: -0.01em; margin: 32px 0 8px; }
+  .note p, .note ul, .note ol { max-width: 700px; }
+  .note p { margin: 0 0 14px; }
+  .note li { margin-bottom: 8px; }
+  .note ul, .note ol { padding-left: 22px; margin: 0 0 14px; }
+  .note code { font: 0.88em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--accent-soft); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+  .note pre { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 0 0 16px; max-width: 100%; overflow-x: auto; font: 13.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; -webkit-overflow-scrolling: touch; }
+  .note pre.prompt { white-space: pre-wrap; font: inherit; font-size: 16px; color: var(--ink); border-left: 3px solid var(--accent); }
+  .note pre code { background: none; padding: 0; font: inherit; overflow-wrap: normal; }
+  .note .label { font-weight: 600; margin: 22px 0 6px; }
+  .note .aside { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; color: var(--muted); }
+  .scroll { overflow-x: auto; max-width: 100%; margin: 0 0 16px; -webkit-overflow-scrolling: touch; }
+  .figure { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 8px; margin: 22px 0; }
+  .figure svg { display: block; width: 100%; height: auto; font-family: inherit; }
+  .figure .tall { display: none; max-width: 380px; margin: 0 auto; }
+  .figure .t-accent { fill: var(--accent); } .figure .t-ink { fill: var(--ink); } .figure .t-muted { fill: var(--muted); } .figure .t-on { fill: var(--bg); }
+  .figure .solid { fill: var(--accent); } .figure .card { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; } .figure .arrow { stroke: var(--muted); stroke-width: 2; opacity: .55; }
+  table.cmp { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 15.5px; }
+  table.cmp th, table.cmp td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  table.cmp thead th { font-size: 14px; color: var(--ink); border-bottom: 2px solid var(--accent); }
+  table.cmp tbody th { font-weight: 600; white-space: nowrap; color: var(--ink); }
+  table.cmp td { color: var(--muted); }
+  @media (max-width: 640px) {
+    .figure .wide { display: none; }
+    .figure .tall { display: block; }
+    table.cmp { min-width: 0; font-size: 14px; }
+    table.cmp th, table.cmp td { padding: 8px 7px; }
+    table.cmp tbody th { white-space: normal; }
+    table.cmp thead th { font-size: 13px; }
+  }
+  .figure .hi { fill: var(--accent); }
+  .figure .lbl { fill: var(--muted); font-size: 12px; }
+  .figure .flow { stroke: var(--muted); stroke-width: 2; fill: none; opacity: .6; }
+  .figure .head { fill: var(--muted); opacity: .6; }
+  table.cmp tbody th code { white-space: nowrap; overflow-wrap: normal; }
+  table.cmp.four { min-width: 640px; }
+  @media (max-width: 640px) { table.cmp.four { min-width: 600px; } }
+  .coming { color: var(--muted); padding-left: 22px; }
+  .coming li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap"><a class="brand" href="/"><svg class="mark" viewBox="0 0 116 100" aria-hidden="true"><path d="M0 0H20L50 36L80 0H100V72H80V30L50 66L20 30V100H0Z"/><path d="M26 43L46 67V82H116V100H26Z"/></svg>McVickar Labs</a><nav aria-label="Site"><a href="/products/">Products</a><a href="/news/">News</a><a href="/notes/">Notes</a><a href="mailto:testing@mcvickar.com">Contact</a></nav></div>
+  </header>
+
+  <main class="wrap">
+    <article class="note">
+    <section class="hero">
+      <p class="eyebrow"><a href="/notes/">A McVickar Labs working note</a></p>
+      <h1>Many projects, one Mac: sharing the screen between test runs</h1>
+      <p class="lede">How several apps, each with its own Claude Code session, share one Mac without their tests trampling each other.</p>
+      <p class="byline">Jack McVickar · Published <time datetime="2026-12-10">December 10, 2026</time> · Last updated <time datetime="2026-12-10">December 10, 2026</time> · Version 1.0</p>
+    </section>
+
+    <h2 id="the-problem-one-screen-one-disk-several-streams-of-work">The problem: one screen, one disk, several streams of work</h2>
+    <p>Several apps are built on one Mac at the same time, each with its own Claude Code session, and their UI tests all need the same screen. Two test runs on one screen click into each other's windows; a build into the wrong folder swaps the app out from under a running test; Xcode's build output fills the disk.</p>
+    <p>The Mac runs, at the same time:</p>
+    <ul>
+      <li>a Mac app with a long UI test suite (about 110 minutes, in three chunks);</li>
+      <li>an iPhone and Mac journal app, whose tests also use simulators;</li>
+      <li>a second iPhone app;</li>
+      <li>a website, which needs no screen at all.</li>
+    </ul>
+    <p>The fix is a small set of shared rules every Claude Code session follows, written in one shared file that each project's rules point to. One lane owns that file, so the rules don't drift apart.</p>
+
+    <h2 id="background-work-and-screen-work">Background work and screen work</h2>
+    <p>Every job is one of two kinds, and only one kind has to wait its turn.</p>
+    <div class="scroll">
+    <table class="cmp">
+      <thead><tr><td></td><th scope="col">Background</th><th scope="col">Screen</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">What it is</th><td>anything that doesn't put an app on screen</td><td>anything that drives the real app or takes over the display</td></tr>
+        <tr><th scope="row">Examples</th><td>builds, logic test suites, the real-data check, the leak check, packaging, website work</td><td>UI test runs, screenshot and video captures, simulator runs</td></tr>
+        <tr><th scope="row">Who starts it</th><td>any Claude Code session, any time</td><td>never a Claude Code session; it queues the job and stops</td></tr>
+        <tr><th scope="row">Runs in parallel?</th><td>yes</td><td>no: one at a time, across every project</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>The rule Claude Code follows: if a job needs the screen, write it to the queue, say "QUEUED: &lt;job&gt;, about N minutes", and stop. It never starts a screen run itself, even when the screen looks free.</p>
+
+    <h2 id="the-shared-queue-and-the-runner">The shared queue and the runner</h2>
+    <p>Screen jobs from every project go into one queue, and one runner takes them in turn when I step away from the Mac.</p>
+    <div class="figure">
+        <svg class="wide" viewBox="0 0 760 384" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="queue-t queue-d">
+          <title id="queue-t">Every screen job waits its turn in one shared queue</title>
+          <desc id="queue-d">A loop of five steps. Claude Code sessions, one per project, queue a screen job and then stop. The shared queue holds one file per job, pinned. You start the runner, dev-away, when you step away; it runs one job at a time. The UI tests run on screen, or the job is marked NEEDS YOU and re-queued. A results summary says pass, fail or needs you, and the next session reads it.</desc>
+          <defs><marker id="queue-a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs>
+          <text x="380" y="34" text-anchor="middle" font-size="20" font-weight="600" class="t-accent">Every screen job waits its turn in one shared queue</text>
+          <text x="505" y="72" text-anchor="middle" class="lbl">you start it when you step away</text>
+          <rect x="30" y="84" width="200" height="92" rx="10" class="card"/>
+          <text x="130" y="117" text-anchor="middle" font-size="16" font-weight="600" class="t-accent">Claude Code sessions</text>
+          <text x="130" y="136" text-anchor="middle" font-size="12.5" class="t-muted">one per project;</text>
+          <text x="130" y="153" text-anchor="middle" font-size="12.5" class="t-muted">queue, then stop</text>
+          <rect x="280" y="84" width="200" height="92" rx="10" class="card"/>
+          <text x="380" y="126" text-anchor="middle" font-size="16" font-weight="600" class="t-accent">Shared queue</text>
+          <text x="380" y="145" text-anchor="middle" font-size="12.5" class="t-muted">one file per job, pinned</text>
+          <rect x="530" y="84" width="200" height="92" rx="10" class="hi"/>
+          <text x="630" y="117" text-anchor="middle" font-size="16" font-weight="600" class="t-on">Runner</text>
+          <text x="630" y="136" text-anchor="middle" font-size="12.5" class="t-on">(dev-away)</text>
+          <text x="630" y="154" text-anchor="middle" font-size="12.5" class="t-on">one job at a time</text>
+          <rect x="530" y="262" width="200" height="92" rx="10" class="card"/>
+          <text x="630" y="304" text-anchor="middle" font-size="16" font-weight="600" class="t-accent">UI tests on screen</text>
+          <text x="630" y="323" text-anchor="middle" font-size="12.5" class="t-muted">or NEEDS YOU: re-queued</text>
+          <rect x="280" y="262" width="200" height="92" rx="10" class="card"/>
+          <text x="380" y="304" text-anchor="middle" font-size="16" font-weight="600" class="t-accent">Results summary</text>
+          <text x="380" y="323" text-anchor="middle" font-size="12.5" class="t-muted">pass, fail or needs you</text>
+          <path d="M232 130H276" class="flow" marker-end="url(#queue-a1)"/>
+          <path d="M482 130H526" class="flow" marker-end="url(#queue-a1)"/>
+          <path d="M630 178V258" class="flow" marker-end="url(#queue-a1)"/>
+          <path d="M528 308H484" class="flow" marker-end="url(#queue-a1)"/>
+          <path d="M278 308H130V180" class="flow" marker-end="url(#queue-a1)"/>
+          <text x="142" y="226" class="lbl">next session reads it</text>
+        </svg>
+        <svg class="tall" viewBox="0 0 360 614" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="queue-tt queue-td">
+          <title id="queue-tt">Every screen job waits its turn in one shared queue</title>
+          <desc id="queue-td">A loop of five steps. Claude Code sessions, one per project, queue a screen job and then stop. The shared queue holds one file per job, pinned. You start the runner, dev-away, when you step away; it runs one job at a time. The UI tests run on screen, or the job is marked NEEDS YOU and re-queued. A results summary says pass, fail or needs you, and the next session reads it.</desc>
+          <defs><marker id="queue-a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs>
+          <text x="180" y="28" text-anchor="middle" font-size="17" font-weight="600" class="t-accent">Every screen job waits its turn</text><text x="180" y="50" text-anchor="middle" font-size="17" font-weight="600" class="t-accent">in one shared queue</text>
+          <rect x="84" y="78" width="262" height="72" rx="10" class="card"/>
+          <text x="215" y="110" text-anchor="middle" font-size="16" font-weight="600" class="t-accent">Claude Code sessions</text>
+          <text x="215" y="129" text-anchor="middle" font-size="12.5" class="t-muted">one per project; queue, then stop</text>
+          <rect x="84" y="190" width="262" height="72" rx="10" class="card"/>
+          <text x="215" y="222" text-anchor="middle" font-size="16" font-weight="600" class="t-accent">Shared queue</text>
+          <text x="215" y="241" text-anchor="middle" font-size="12.5" class="t-muted">one file per job, pinned</text>
+          <rect x="84" y="302" width="262" height="72" rx="10" class="hi"/>
+          <text x="215" y="334" text-anchor="middle" font-size="16" font-weight="600" class="t-on">Runner (dev-away)</text>
+          <text x="215" y="353" text-anchor="middle" font-size="12.5" class="t-on">one job at a time</text>
+          <rect x="84" y="414" width="262" height="72" rx="10" class="card"/>
+          <text x="215" y="446" text-anchor="middle" font-size="16" font-weight="600" class="t-accent">UI tests on screen</text>
+          <text x="215" y="465" text-anchor="middle" font-size="12.5" class="t-muted">or NEEDS YOU: re-queued</text>
+          <rect x="84" y="526" width="262" height="72" rx="10" class="card"/>
+          <text x="215" y="558" text-anchor="middle" font-size="16" font-weight="600" class="t-accent">Results summary</text>
+          <text x="215" y="577" text-anchor="middle" font-size="12.5" class="t-muted">pass, fail or needs you</text>
+          <path d="M215 152V186" class="flow" marker-end="url(#queue-a2)"/>
+          <path d="M215 264V298" class="flow" marker-end="url(#queue-a2)"/>
+          <path d="M215 376V410" class="flow" marker-end="url(#queue-a2)"/>
+          <path d="M215 488V522" class="flow" marker-end="url(#queue-a2)"/>
+          <text x="225" y="279" class="lbl">you start it</text><text x="225" y="293" class="lbl">when you step away</text>
+          <path d="M82 562H40V114H78" class="flow" marker-end="url(#queue-a2)"/>
+          <text x="28" y="338" text-anchor="middle" class="lbl" transform="rotate(-90 28 338)">next session reads it</text>
+        </svg>
+    </div>
+    <ul>
+      <li><b>Queueing.</b> A Claude Code session writes one small file per screen job to a shared folder: which project, which commit, which tests, about how long. Then it stops and says what it queued.</li>
+      <li><b>Running.</b> When I step away, I start the runner with a time window (<code>dev-away 120</code> for two hours). It takes a lock so nothing else can use the screen, then runs whatever fits in the window, oldest first, across all projects.</li>
+      <li><b>Stopping early.</b> If I come back, one command (<code>dev-back</code>) stops the current job cleanly. It's recorded as "interrupted, re-queued", never as a failure.</li>
+      <li><b>Results.</b> Each project gets a short results file: what ran, on which commit, passed or failed, how long. The next Claude Code session for that project reads it first and carries on: push if everything passed, fix and re-queue if not.</li>
+    </ul>
+
+    <h2 id="things-only-a-person-can-clear">Things only a person can clear</h2>
+    <p>Some blocks only the person at the Mac can clear, and those are reported as "needs you", not as failures.</p>
+    <ul>
+      <li>a macOS permission prompt on screen ("allow access to this volume?");</li>
+      <li>the screen locked or asleep mid-run;</li>
+      <li>screen recording turned off for the test runner;</li>
+      <li>another app's floating window sitting over the app under test.</li>
+    </ul>
+    <p>The test script checks for these before it takes the screen and while it runs. When it finds one it stops with a separate exit code and one line saying what to click. The queue records "NEEDS YOU, re-queued" and moves on, and the morning summary lists it at the top. It's never counted as a test failure or a defect, so nobody wastes a session "fixing" a permission dialog.</p>
+
+    <h2 id="keeping-streams-apart">Keeping streams apart</h2>
+    <p>Each project, and each long-running branch inside a project, builds into its own folder, so nothing can swap an app out from under a running test.</p>
+    <ul>
+      <li><b>Separate build folders per project.</b> Each app's build output goes to its own folder, never the shared default.</li>
+      <li><b>A second checkout for a second branch.</b> When a big feature grows on its own branch while the main line is being tested, it lives in its own git worktree with its own build folder. The main checkout stays on the exact commit the queue is testing.</li>
+      <li><b>The queue pins the commit.</b> A queued entry records the commit it was queued on and refuses to run if the checkout has moved. That stops a test run from quietly testing something else.</li>
+      <li><b>Two app identities.</b> The everyday developer build has a different name, icon and data folder from the beta testers' build, so test runs never touch the real installed app or its data.</li>
+      <li><b>No build while a screen entry is running.</b> The one time this rule didn't exist, a build replaced the app mid-run, and that whole chunk was thrown out and re-run.</li>
+    </ul>
+
+    <h2 id="disk">Disk</h2>
+    <p>Build output lives on an external SSD, and the internal disk has a hard floor of 30 GB free.</p>
+    <ul>
+      <li><b>Build output goes to the external drive, never the internal disk.</b> If the drive isn't plugged in, every build script stops with one line saying so; there's no quiet fallback.</li>
+      <li><b>Each job checks the disk at its start and end</b> and reports both. Under 30 GB free, it stops and prints the command for me to run.</li>
+      <li><b>Time Machine's local snapshots</b> quietly hold tens of GB. A shared nightly cleanup and the queue runner thin them when free space drops near 45 GB.</li>
+      <li><b>Build folders are excluded from Time Machine,</b> so backups don't fill with throwaway build output.</li>
+      <li><b>Claude Code never deletes outside its own output.</b> It prints a command and I decide.</li>
+    </ul>
+
+    <h2 id="what-still-goes-wrong-and-hard-won-tips">What still goes wrong, and hard-won tips</h2>
+    <p>It isn't solved. These are the snags of the last few weeks, kept honest:</p>
+    <ul>
+      <li><b>The window length is minutes, not entries.</b> Starting the runner with "2" meant two minutes, not two jobs, and nothing fit.</li>
+      <li><b>A silent start looks like a hang.</b> When the runner stopped printing its countdown and "starting &lt;job&gt;", a working run looked stuck. It now needs to say what it's doing, every few minutes.</li>
+      <li><b>A wait threshold set at the cleanup trigger (45 GB) instead of the floor (30 GB)</b> kept the runner from starting with plenty of room. Two numbers with two jobs need two names.</li>
+      <li><b>Stale entries.</b> Jobs re-queued on an old commit pile up; the owning session removes its own stale entries when the commit moves.</li>
+      <li><b>Keep the Mac awake.</b> Run the queue under <code>caffeinate -d</code> and set the lock screen so a long overnight run isn't stopped by sleep.</li>
+      <li><b>One person approves everything that needs a person.</b> The queue makes that visible instead of hiding it in five terminal windows.</li>
+    </ul>
+    <p>The payoff: several projects can each write "queued, about 107 minutes" and stop, and one overnight run tests all of them in turn while nobody watches.</p>
+
+    <h2 id="changes">Changes</h2>
+    <div class="scroll">
+    <table class="cmp changes">
+      <thead><tr><th scope="col">Version</th><th scope="col">Date</th><th scope="col">What changed</th></tr></thead>
+      <tbody>
+        <tr><td>1.0</td><td><time datetime="2026-12-10">December 10, 2026</time></td><td>First published.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 McVickar Labs, LLC</span>
+    <span><a href="/">McVickar Labs</a> · <a href="mailto:testing@mcvickar.com">testing@mcvickar.com</a></span>
+    <span class="updates"><b>Get updates</b><span><a href="/feed.xml">Follow the feed</a> · Works in most news and mail apps.</span><span><a href="mailto:testing@mcvickar.com?subject=Send%20me%20updates&amp;body=Which%20products%3A%20(all%20%2F%20Divorce%20Discovery%20Assistant%20%2F%20PJ%20Journal%20%2F%20PJ%20Talk)%0D%0A">Email me updates</a> · We'll email you when something ships. No tracking, and one reply stops it.</span></span>
+    <span class="stamp">Last updated <time datetime="2026-12-10">December 10, 2026</time></span>
+  </footer>
+</body>
+</html>

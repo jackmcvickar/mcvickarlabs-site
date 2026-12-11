@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building apps with Claude and Claude Code · McVickar Labs</title>
+<meta name="description" content="A McVickar Labs working note. How one person ships Mac and iPhone apps with a Claude chat as the architect and Claude Code as the hands. Shared freely.">
+<meta property="og:title" content="Building apps with Claude and Claude Code">
+<meta property="og:description" content="A McVickar Labs working note. How one person ships Mac and iPhone apps with a Claude chat as the architect and Claude Code as the hands. Shared freely.">
+<meta property="og:url" content="https://mcvickarlabs.com/notes/building-apps-with-claude/">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://mcvickarlabs.com/notes/building-apps-with-claude/">
+<link rel="alternate" type="application/atom+xml" title="McVickar Labs: what's new" href="/feed.xml">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://mcvickarlabs.com/icon-512.png">
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --ink: #1c1c1e;
+    --muted: #5f6368;
+    --line: #e3e1db;
+    --accent: #2f5d50;
+    --accent-soft: #e6efeb;
+    --shadow: rgba(0, 0, 0, 0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141515;
+      --surface: #1c1d1e;
+      --ink: #ececea;
+      --muted: #a2a5a8;
+      --line: #2c2e30;
+      --accent: #8cc3b0;
+      --accent-soft: #1f2b27;
+      --shadow: rgba(0, 0, 0, 0.5);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .brand { color: var(--ink); text-decoration: none !important; display: flex; align-items: center; gap: 12px; font-weight: 600; letter-spacing: -0.01em; font-size: 18px; }
+  .mark { width: 35px; height: 30px; fill: var(--accent); flex: none; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  header nav { display: flex; gap: 22px; font-size: 15px; white-space: nowrap; }
+  header nav a { color: var(--muted); }
+  header nav a:hover, header nav a[aria-current="page"] { color: var(--ink); text-decoration: none; }
+  .hero { padding: 72px 0 12px; }
+  h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 18px; font-weight: 650; }
+  .lede { font-size: 19px; color: var(--muted); max-width: 620px; margin: 0; }
+  .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 44px 0 8px; }
+  .principle { border-top: 2px solid var(--accent); padding-top: 12px; }
+  .principle b { display: block; margin-bottom: 4px; }
+  .principle span { color: var(--muted); font-size: 15px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 56px 0 16px; font-weight: 600; }
+  .apps { display: grid; gap: 14px; }
+  .app {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 22px 22px 20px;
+  }
+  .app { position: relative; }
+  .app.linked { transition: border-color .15s, box-shadow .15s; }
+  .app.linked:hover, .app.linked:focus-within { border-color: var(--accent); box-shadow: 0 2px 12px var(--shadow); }
+  .app h3 a { color: inherit; text-decoration: none; }
+  .app h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+  .app h3 a:focus-visible { outline: none; }
+  .app h3 a:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .app .links a { position: relative; z-index: 1; }
+  .app .links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+  .app-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; margin-bottom: 6px; }
+  .app h3 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+  .tag { font-size: 12.5px; color: var(--accent); background: var(--accent-soft); padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+  .app p { margin: 0 0 12px; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  footer.wrap { margin-top: 72px; padding: 28px 20px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+  footer .stamp { flex-basis: 100%; font-size: 13px; }
+  footer .updates { flex-basis: 100%; }
+  footer .updates b { color: var(--ink); font-weight: 600; }
+  footer .updates span { display: block; }
+  @media (max-width: 430px) {
+    header nav { gap: 14px; font-size: 14px; }
+    .brand { gap: 9px; font-size: 17px; }
+  }
+  .cta { margin-top: 56px; background: var(--accent-soft); border-radius: 14px; padding: 24px; }
+  .cta h3 { margin: 0 0 6px; font-size: 20px; }
+  .cta p { margin: 0 0 12px; color: var(--muted); }
+  .button { display: inline-block; background: var(--accent); color: var(--bg) !important; padding: 10px 18px; border-radius: 10px; font-weight: 600; text-decoration: none !important; }
+  .testers { margin-top: 18px; }
+  .tester { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .tester:last-child { padding-bottom: 0; }
+  .tester b { display: block; }
+  .tester span { color: var(--muted); font-size: 15px; }
+  .tester .button { flex: none; white-space: nowrap; }
+  .button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 640px) {
+    .tester { flex-direction: column; align-items: stretch; }
+    .tester .button { text-align: center; white-space: normal; }
+  }
+  .entries { display: grid; gap: 14px; margin-top: 40px; }
+  .entry { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; scroll-margin-top: 16px; }
+  .entry:target { border-color: var(--accent); }
+  .entry .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+  .entry h3 { margin: 0 0 6px; font-size: 20px; letter-spacing: -0.01em; }
+  .entry h3 a { color: inherit; }
+  .entry p { margin: 0; color: var(--muted); }
+  @media (max-width: 430px) {
+    header .wrap { flex-wrap: wrap; row-gap: 10px; }
+  }
+  @media (max-width: 430px) {
+    header .wrap { flex-wrap: wrap; row-gap: 10px; }
+  }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: 0.02em; margin: 0 0 10px; }
+  .byline { color: var(--muted); font-size: 14px; margin: 18px 0 0; }
+  .note h2 { scroll-margin-top: 16px; }
+  .note h3 { font-size: 20px; letter-spacing: -0.01em; margin: 32px 0 8px; }
+  .note p, .note ul, .note ol { max-width: 700px; }
+  .note p { margin: 0 0 14px; }
+  .note li { margin-bottom: 8px; }
+  .note ul, .note ol { padding-left: 22px; margin: 0 0 14px; }
+  .note code { font: 0.88em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--accent-soft); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+  .note pre { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 0 0 16px; max-width: 100%; overflow-x: auto; font: 13.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; -webkit-overflow-scrolling: touch; }
+  .note pre.prompt { white-space: pre-wrap; font: inherit; font-size: 16px; color: var(--ink); border-left: 3px solid var(--accent); }
+  .note pre code { background: none; padding: 0; font: inherit; overflow-wrap: normal; }
+  .note .label { font-weight: 600; margin: 22px 0 6px; }
+  .note .aside { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; color: var(--muted); }
+  .scroll { overflow-x: auto; max-width: 100%; margin: 0 0 16px; -webkit-overflow-scrolling: touch; }
+  .figure { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 8px; margin: 22px 0; }
+  .figure svg { display: block; width: 100%; height: auto; font-family: inherit; }
+  .figure .tall { display: none; max-width: 380px; margin: 0 auto; }
+  .figure .t-accent { fill: var(--accent); } .figure .t-ink { fill: var(--ink); } .figure .t-muted { fill: var(--muted); } .figure .t-on { fill: var(--bg); }
+  .figure .solid { fill: var(--accent); } .figure .card { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; } .figure .arrow { stroke: var(--muted); stroke-width: 2; opacity: .55; }
+  table.cmp { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 15.5px; }
+  table.cmp th, table.cmp td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  table.cmp thead th { font-size: 14px; color: var(--ink); border-bottom: 2px solid var(--accent); }
+  table.cmp tbody th { font-weight: 600; white-space: nowrap; color: var(--ink); }
+  table.cmp td { color: var(--muted); }
+  @media (max-width: 640px) {
+    .figure .wide { display: none; }
+    .figure .tall { display: block; }
+    table.cmp { min-width: 0; font-size: 14px; }
+    table.cmp th, table.cmp td { padding: 8px 7px; }
+    table.cmp tbody th { white-space: normal; }
+    table.cmp thead th { font-size: 13px; }
+  }
+  .figure .hi { fill: var(--accent); }
+  .figure .lbl { fill: var(--muted); font-size: 12px; }
+  .figure .flow { stroke: var(--muted); stroke-width: 2; fill: none; opacity: .6; }
+  .figure .head { fill: var(--muted); opacity: .6; }
+  table.cmp tbody th code { white-space: nowrap; overflow-wrap: normal; }
+  table.cmp.four { min-width: 640px; }
+  @media (max-width: 640px) { table.cmp.four { min-width: 600px; } }
+  .coming { color: var(--muted); padding-left: 22px; }
+  .coming li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap"><a class="brand" href="/"><svg class="mark" viewBox="0 0 116 100" aria-hidden="true"><path d="M0 0H20L50 36L80 0H100V72H80V30L50 66L20 30V100H0Z"/><path d="M26 43L46 67V82H116V100H26Z"/></svg>McVickar Labs</a><nav aria-label="Site"><a href="/products/">Products</a><a href="/news/">News</a><a href="/notes/">Notes</a><a href="mailto:testing@mcvickar.com">Contact</a></nav></div>
+  </header>
+
+  <main class="wrap">
+    <article class="note">
+    <section class="hero">
+      <p class="eyebrow"><a href="/notes/">A McVickar Labs working note</a></p>
+      <h1>Building apps with Claude and Claude Code</h1>
+      <p class="lede">How one person ships Mac and iPhone apps with a Claude chat as the architect and Claude Code as the hands.</p>
+      <p class="byline">Jack McVickar · Published <time datetime="2026-12-10">December 10, 2026</time> · Last updated <time datetime="2026-12-10">December 10, 2026</time> · Version 1.0</p>
+    </section>
+
+    <h2 id="the-core-idea-three-roles-one-loop">The core idea: three roles, one loop</h2>
+    <p>The work runs through three roles, and nobody does another role's job. I'm one person with a day job, so the setup has to survive me walking away mid-task and coming back hours later.</p>
+    <div class="scroll">
+    <table class="cmp four">
+      <thead><tr><th scope="col">Role</th><th scope="col">Who</th><th scope="col">Does</th><th scope="col">Never does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Product owner</th><td>me</td><td>decides what to build, makes product calls, runs anything that needs my hands or my screen</td><td>write code or prompts</td></tr>
+        <tr><th scope="row">Architect</th><td>a Claude chat</td><td>designs, writes each job as a prompt file, reviews every report, makes technical calls</td><td>touch the code</td></tr>
+        <tr><th scope="row">The hands</th><td>Claude Code in the project folder</td><td>builds, tests, commits, writes a report of what it did</td><td>make product decisions or skip a rule</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="figure">
+        <svg class="wide" viewBox="0 0 760 384" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="relay-t relay-d">
+          <title id="relay-t">Every job goes around the same loop</title>
+          <desc id="relay-d">A loop of five steps. The architect, a Claude chat, designs and writes the job. The job is a prompt file, one job, in the relay folder. You paste one line, and Claude Code builds, tests and commits. Claude Code writes a report file: what was done, and what wasn't. You type "cc back" in the chat, and the architect reads the report, which starts the loop again.</desc>
+          <defs><marker id="relay-a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs>
+          <text x="380" y="34" text-anchor="middle" font-size="20" font-weight="600" class="t-accent">Every job goes around the same loop</text>
+          <text x="505" y="72" text-anchor="middle" class="lbl">you paste one line</text>
+          <rect x="30" y="84" width="200" height="92" rx="10" class="hi"/>
+          <text x="130" y="117" text-anchor="middle" font-size="16" font-weight="600" class="t-on">Architect</text>
+          <text x="130" y="136" text-anchor="middle" font-size="12.5" class="t-on">(a Claude chat)</text>
+          <text x="130" y="154" text-anchor="middle" font-size="12.5" class="t-on">designs, writes the job</text>
+          <rect x="280" y="84" width="200" height="92" rx="10" class="card"/>
+          <text x="380" y="126" text-anchor="middle" font-size="16" font-weight="600" class="t-accent">Prompt file</text>
+          <text x="380" y="145" text-anchor="middle" font-size="12.5" class="t-muted">one job, in the relay folder</text>
+          <rect x="530" y="84" width="200" height="92" rx="10" class="card"/>
+          <text x="630" y="126" text-anchor="middle" font-size="16" font-weight="600" class="t-accent">Claude Code</text>
+          <text x="630" y="145" text-anchor="middle" font-size="12.5" class="t-muted">builds, tests, commits</text>
+          <rect x="530" y="262" width="200" height="92" rx="10" class="card"/>
+          <text x="630" y="295" text-anchor="middle" font-size="16" font-weight="600" class="t-accent">Report file</text>
+          <text x="630" y="314" text-anchor="middle" font-size="12.5" class="t-muted">what was done,</text>
+          <text x="630" y="331" text-anchor="middle" font-size="12.5" class="t-muted">and what wasn't</text>
+          <rect x="280" y="262" width="200" height="92" rx="10" class="card"/>
+          <text x="380" y="304" text-anchor="middle" font-size="16" font-weight="600" class="t-accent">You</text>
+          <text x="380" y="323" text-anchor="middle" font-size="12.5" class="t-muted">type "cc back" in the chat</text>
+          <path d="M232 130H276" class="flow" marker-end="url(#relay-a1)"/>
+          <path d="M482 130H526" class="flow" marker-end="url(#relay-a1)"/>
+          <path d="M630 178V258" class="flow" marker-end="url(#relay-a1)"/>
+          <path d="M528 308H484" class="flow" marker-end="url(#relay-a1)"/>
+          <path d="M278 308H130V180" class="flow" marker-end="url(#relay-a1)"/>
+          <text x="142" y="226" class="lbl">reads the report</text>
+        </svg>
+        <svg class="tall" viewBox="0 0 360 592" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="relay-tt relay-td">
+          <title id="relay-tt">Every job goes around the same loop</title>
+          <desc id="relay-td">A loop of five steps. The architect, a Claude chat, designs and writes the job. The job is a prompt file, one job, in the relay folder. You paste one line, and Claude Code builds, tests and commits. Claude Code writes a report file: what was done, and what wasn't. You type "cc back" in the chat, and the architect reads the report, which starts the loop again.</desc>
+          <defs><marker id="relay-a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs>
+          <text x="180" y="28" text-anchor="middle" font-size="17" font-weight="600" class="t-accent">Every job goes around the same loop</text>
+          <rect x="84" y="56" width="262" height="72" rx="10" class="hi"/>
+          <text x="215" y="88" text-anchor="middle" font-size="16" font-weight="600" class="t-on">Architect (a Claude chat)</text>
+          <text x="215" y="107" text-anchor="middle" font-size="12.5" class="t-on">designs, writes the job</text>
+          <rect x="84" y="168" width="262" height="72" rx="10" class="card"/>
+          <text x="215" y="200" text-anchor="middle" font-size="16" font-weight="600" class="t-accent">Prompt file</text>
+          <text x="215" y="219" text-anchor="middle" font-size="12.5" class="t-muted">one job, in the relay folder</text>
+          <rect x="84" y="280" width="262" height="72" rx="10" class="card"/>
+          <text x="215" y="312" text-anchor="middle" font-size="16" font-weight="600" class="t-accent">Claude Code</text>
+          <text x="215" y="331" text-anchor="middle" font-size="12.5" class="t-muted">builds, tests, commits</text>
+          <rect x="84" y="392" width="262" height="72" rx="10" class="card"/>
+          <text x="215" y="424" text-anchor="middle" font-size="16" font-weight="600" class="t-accent">Report file</text>
+          <text x="215" y="443" text-anchor="middle" font-size="12.5" class="t-muted">what was done, and what wasn't</text>
+          <rect x="84" y="504" width="262" height="72" rx="10" class="card"/>
+          <text x="215" y="536" text-anchor="middle" font-size="16" font-weight="600" class="t-accent">You</text>
+          <text x="215" y="555" text-anchor="middle" font-size="12.5" class="t-muted">type "cc back" in the chat</text>
+          <path d="M215 130V164" class="flow" marker-end="url(#relay-a2)"/>
+          <path d="M215 242V276" class="flow" marker-end="url(#relay-a2)"/>
+          <path d="M215 354V388" class="flow" marker-end="url(#relay-a2)"/>
+          <path d="M215 466V500" class="flow" marker-end="url(#relay-a2)"/>
+          <text x="225" y="264" class="lbl">you paste one line</text>
+          <path d="M82 540H40V92H78" class="flow" marker-end="url(#relay-a2)"/>
+          <text x="28" y="316" text-anchor="middle" class="lbl" transform="rotate(-90 28 316)">reads the report</text>
+        </svg>
+    </div>
+    <p>My only steps are pasting one line and saying "cc back"; the architect and Claude Code meet only through files.</p>
+    <p>The files on disk are the truth. Chats get long and start over; the repository, the rules file and the reports don't. Anything that matters is written to a file before the chat moves on.</p>
+
+    <h2 id="the-files-that-hold-the-project">The files that hold the project</h2>
+    <p>Six kinds of file carry the project between sessions; each has one owner.</p>
+    <div class="scroll">
+    <table class="cmp">
+      <thead><tr><th scope="col">File</th><th scope="col">What it holds</th><th scope="col">Who writes it</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>CLAUDE.md</code> in the repo</th><td>the hard rules (never touch originals, never guess a figure, security), how to build and test, the merge process, which folders are off-limits. Claude Code reads it at the start of every session.</td><td>the architect proposes, Claude Code applies, I approve</td></tr>
+        <tr><th scope="row">The roadmap</th><td>what's done, what's next, open decisions, the backlog</td><td>the architect only; Claude Code reports what it should reflect</td></tr>
+        <tr><th scope="row">Decision and design docs</th><td>the vision, the rules behind them, the bigger designs</td><td>the architect</td></tr>
+        <tr><th scope="row">Prompt files in a relay folder</th><td>one job each, named <code>P2-60_Bulk_Assign.md</code> and so on</td><td>the architect</td></tr>
+        <tr><th scope="row">Report files beside them</th><td><code>REPORT_&lt;same name&gt;.md</code>: what was done, what wasn't, evidence, what's next</td><td>Claude Code</td></tr>
+        <tr><th scope="row">A short handoff note</th><td>where things stand today, so a new chat can pick up cold</td><td>the architect, at the end of a day</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>The relay folder is never committed to git. Prompts and reports are working papers, not part of the product.</p>
+
+    <h2 id="the-relay-loop">The relay loop</h2>
+    <p>Every job goes around the same loop, and I only ever copy one line.</p>
+    <ol>
+      <li><b>The architect writes the job</b> as a prompt file in the relay folder: the goal, the rules that apply, what to test, what not to do, where to write the report, and the done line to end on.</li>
+      <li><b>It hands me one line</b> in a copy box, labeled with where it goes: "→ App Claude Code: Read …/P2-60_Bulk_Assign.md and do it. Report to …/REPORT_P2-60_Bulk_Assign.md. Done line: DONE: p2-60".</li>
+      <li><b>I paste it</b> into the right Claude Code session. That's my whole part, unless the job needs my screen, my password or a decision.</li>
+      <li><b>Claude Code works</b> and writes its report, ending with the done line.</li>
+      <li><b>I type "cc back"</b> in the architect chat.</li>
+      <li><b>The architect reads the report itself</b>, checks it against what was asked, makes the technical calls, brings me only the product decisions, and writes the next job.</li>
+    </ol>
+    <p>Why a file and not a pasted prompt: a file is versioned, can be re-read when a session restarts, and can't be cut off by a chat's length limit. Claude Code reads the whole thing every time.</p>
+    <p>Several Claude Code sessions can run at once, one per lane (the app, the website, another app). Each lane has its own label, so a line never goes to the wrong one.</p>
+
+    <h2 id="what-a-good-prompt-and-a-good-report-contain">What a good prompt and a good report contain</h2>
+    <p>A prompt is a contract; a report is evidence. Both are written so someone who wasn't there can check them.</p>
+    <p><b>A prompt says:</b></p>
+    <ul>
+      <li>the goal in one or two sentences, and why;</li>
+      <li>the decisions already made, so Claude Code doesn't re-decide them;</li>
+      <li>what's allowed and what isn't ("no schema change", "don't push", "don't touch the reference repos");</li>
+      <li>the tests to add and the screens to capture;</li>
+      <li>where the job stops: merge, push, or stop for review;</li>
+      <li>the report's file name and the done line.</li>
+    </ul>
+    <p><b>A report says:</b></p>
+    <ul>
+      <li>what was built, file by file;</li>
+      <li>every place it went beyond or away from the prompt, called out, not buried;</li>
+      <li>test results with counts ("837 run, 12 skipped, 0 failed"), and which commit they ran on;</li>
+      <li>what was looked at on screen, and what wasn't;</li>
+      <li>what it doesn't know yet, said plainly ("attributed, not proven");</li>
+      <li>what's next and what it needs from me.</li>
+    </ul>
+    <p>The single most useful line in a report is "not done, said plainly". A report that only lists successes can't be trusted.</p>
+
+    <h2 id="gates-what-stops-and-waits">Gates: what stops and waits</h2>
+    <p>A few kinds of change never go through on Claude Code's say-so; everything else flows.</p>
+    <ul>
+      <li><b>Stops for the architect:</b> anything touching how data is stored, encrypted or keyed, or the format of files that leave the Mac. Claude Code builds it on a branch and stops before merging.</li>
+      <li><b>Stops for me:</b> product decisions (what a screen says, what's free and what's paid), anything that needs my password or my screen, and anything that can't be undone.</li>
+      <li><b>Merge rule:</b> build on a branch, merge, <a href="/notes/testing-without-fooling-yourself/">run the full test suite on the exact merge commit</a>, then push. If the commit changes, the suite starts over.</li>
+      <li><b>A screen change needs a screenshot someone has actually looked at.</b> Tests passing isn't the same as it looking right.</li>
+      <li>**Security rules live in <code>CLAUDE.md</code>,** not in anyone's memory: keys never in logs or on disk, account numbers masked to the last 4, no real customer data in the repository, ever.</li>
+    </ul>
+    <p>When Claude Code finds it has broken a rule, it says so first in its report. That has happened, and the fix was a new line in <code>CLAUDE.md</code>, so it can't happen the same way twice.</p>
+
+    <h2 id="prompts-you-can-copy">Prompts you can copy</h2>
+    <p class="label">Start an architect chat on an existing project:</p>
+    <pre class="prompt">You're the architect for this app. You design, write each job for Claude Code as a prompt file in the relay folder, and review every report. You don't write the code. Read the rules file and the latest handoff note first. When you give me something to paste, put it in one code block labeled with where it goes, and end the prompt with a done line.</pre>
+    <p class="label">The one line you paste into Claude Code:</p>
+    <pre class="prompt">Read &lt;relay folder&gt;/P2-61_Some_Job.md and do it. Report to &lt;relay folder&gt;/REPORT_P2-61_Some_Job.md. Done line: DONE: p2-61</pre>
+    <p class="label">When a report comes back:</p>
+    <pre class="prompt">cc back</pre>
+    <p class="label">Ask for the truth about a failure before a fix:</p>
+    <pre class="prompt">Before fixing anything, tell me what you know and what you're guessing. If you can't tell which of two causes it is, add a diagnostic that logs what actually happens and queue that, instead of a fix.</pre>
+    <p class="label">End of day:</p>
+    <pre class="prompt">Write the handoff note: where every lane stands, what's queued, what's waiting on me, and the first thing to do tomorrow.</pre>
+
+    <h2 id="hard-won-tips">Hard-won tips</h2>
+    <ul>
+      <li><b>One job per prompt.</b> Bundled jobs come back half-done in ways that are hard to see.</li>
+      <li><b>Make the architect read the report itself,</b> not your summary of it. The detail that matters is usually in paragraph six.</li>
+      <li><b>"Diagnose, don't guess."</b> When a cause isn't proven, a diagnostic run that logs what really happens costs ten minutes; a wrong fix costs <a href="/notes/testing-without-fooling-yourself/#when-something-fails-diagnose-don-t-guess">a full test cycle</a>.</li>
+      <li><b>Decide ahead of time when you can.</b> "If the figure is under 1 second, change nothing; if over, do option B" lets Claude Code finish without waiting on you.</li>
+      <li><b>Keep the done line.</b> It tells you the job ended on purpose, not because a session ran out.</li>
+      <li><b>Big features get a design first, code second.</b> For anything that changes how data is stored, the first job is a written design with the decisions listed for you; only then a build.</li>
+      <li><b>Long-lived branches for big features.</b> Ship small fixes from the main line while a feature grows on its own branch, and merge it whole.</li>
+      <li><b>Put the label on every copy box.</b> With three Claude Code windows open, the label is what keeps a prompt out of the wrong one.</li>
+    </ul>
+
+    <h2 id="changes">Changes</h2>
+    <div class="scroll">
+    <table class="cmp changes">
+      <thead><tr><th scope="col">Version</th><th scope="col">Date</th><th scope="col">What changed</th></tr></thead>
+      <tbody>
+        <tr><td>1.0</td><td><time datetime="2026-12-10">December 10, 2026</time></td><td>First published.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 McVickar Labs, LLC</span>
+    <span><a href="/">McVickar Labs</a> · <a href="mailto:testing@mcvickar.com">testing@mcvickar.com</a></span>
+    <span class="updates"><b>Get updates</b><span><a href="/feed.xml">Follow the feed</a> · Works in most news and mail apps.</span><span><a href="mailto:testing@mcvickar.com?subject=Send%20me%20updates&amp;body=Which%20products%3A%20(all%20%2F%20Divorce%20Discovery%20Assistant%20%2F%20PJ%20Journal%20%2F%20PJ%20Talk)%0D%0A">Email me updates</a> · We'll email you when something ships. No tracking, and one reply stops it.</span></span>
+    <span class="stamp">Last updated <time datetime="2026-12-10">December 10, 2026</time></span>
+  </footer>
+</body>
+</html>

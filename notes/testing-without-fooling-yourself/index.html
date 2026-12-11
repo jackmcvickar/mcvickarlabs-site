@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing without fooling yourself · McVickar Labs</title>
+<meta name="description" content="A McVickar Labs working note. The testing rules behind an app that reads people&#x27;s bank statements, where a wrong number is worse than no number. Shared freely.">
+<meta property="og:title" content="Testing without fooling yourself">
+<meta property="og:description" content="A McVickar Labs working note. The testing rules behind an app that reads people&#x27;s bank statements, where a wrong number is worse than no number. Shared freely.">
+<meta property="og:url" content="https://mcvickarlabs.com/notes/testing-without-fooling-yourself/">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://mcvickarlabs.com/notes/testing-without-fooling-yourself/">
+<link rel="alternate" type="application/atom+xml" title="McVickar Labs: what's new" href="/feed.xml">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://mcvickarlabs.com/icon-512.png">
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --ink: #1c1c1e;
+    --muted: #5f6368;
+    --line: #e3e1db;
+    --accent: #2f5d50;
+    --accent-soft: #e6efeb;
+    --shadow: rgba(0, 0, 0, 0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141515;
+      --surface: #1c1d1e;
+      --ink: #ececea;
+      --muted: #a2a5a8;
+      --line: #2c2e30;
+      --accent: #8cc3b0;
+      --accent-soft: #1f2b27;
+      --shadow: rgba(0, 0, 0, 0.5);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .brand { color: var(--ink); text-decoration: none !important; display: flex; align-items: center; gap: 12px; font-weight: 600; letter-spacing: -0.01em; font-size: 18px; }
+  .mark { width: 35px; height: 30px; fill: var(--accent); flex: none; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  header nav { display: flex; gap: 22px; font-size: 15px; white-space: nowrap; }
+  header nav a { color: var(--muted); }
+  header nav a:hover, header nav a[aria-current="page"] { color: var(--ink); text-decoration: none; }
+  .hero { padding: 72px 0 12px; }
+  h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 18px; font-weight: 650; }
+  .lede { font-size: 19px; color: var(--muted); max-width: 620px; margin: 0; }
+  .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 44px 0 8px; }
+  .principle { border-top: 2px solid var(--accent); padding-top: 12px; }
+  .principle b { display: block; margin-bottom: 4px; }
+  .principle span { color: var(--muted); font-size: 15px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 56px 0 16px; font-weight: 600; }
+  .apps { display: grid; gap: 14px; }
+  .app {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 22px 22px 20px;
+  }
+  .app { position: relative; }
+  .app.linked { transition: border-color .15s, box-shadow .15s; }
+  .app.linked:hover, .app.linked:focus-within { border-color: var(--accent); box-shadow: 0 2px 12px var(--shadow); }
+  .app h3 a { color: inherit; text-decoration: none; }
+  .app h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+  .app h3 a:focus-visible { outline: none; }
+  .app h3 a:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .app .links a { position: relative; z-index: 1; }
+  .app .links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+  .app-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; margin-bottom: 6px; }
+  .app h3 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+  .tag { font-size: 12.5px; color: var(--accent); background: var(--accent-soft); padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+  .app p { margin: 0 0 12px; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  footer.wrap { margin-top: 72px; padding: 28px 20px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+  footer .stamp { flex-basis: 100%; font-size: 13px; }
+  footer .updates { flex-basis: 100%; }
+  footer .updates b { color: var(--ink); font-weight: 600; }
+  footer .updates span { display: block; }
+  @media (max-width: 430px) {
+    header nav { gap: 14px; font-size: 14px; }
+    .brand { gap: 9px; font-size: 17px; }
+  }
+  .cta { margin-top: 56px; background: var(--accent-soft); border-radius: 14px; padding: 24px; }
+  .cta h3 { margin: 0 0 6px; font-size: 20px; }
+  .cta p { margin: 0 0 12px; color: var(--muted); }
+  .button { display: inline-block; background: var(--accent); color: var(--bg) !important; padding: 10px 18px; border-radius: 10px; font-weight: 600; text-decoration: none !important; }
+  .testers { margin-top: 18px; }
+  .tester { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .tester:last-child { padding-bottom: 0; }
+  .tester b { display: block; }
+  .tester span { color: var(--muted); font-size: 15px; }
+  .tester .button { flex: none; white-space: nowrap; }
+  .button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 640px) {
+    .tester { flex-direction: column; align-items: stretch; }
+    .tester .button { text-align: center; white-space: normal; }
+  }
+  .entries { display: grid; gap: 14px; margin-top: 40px; }
+  .entry { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; scroll-margin-top: 16px; }
+  .entry:target { border-color: var(--accent); }
+  .entry .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+  .entry h3 { margin: 0 0 6px; font-size: 20px; letter-spacing: -0.01em; }
+  .entry h3 a { color: inherit; }
+  .entry p { margin: 0; color: var(--muted); }
+  @media (max-width: 430px) {
+    header .wrap { flex-wrap: wrap; row-gap: 10px; }
+  }
+  @media (max-width: 430px) {
+    header .wrap { flex-wrap: wrap; row-gap: 10px; }
+  }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: 0.02em; margin: 0 0 10px; }
+  .byline { color: var(--muted); font-size: 14px; margin: 18px 0 0; }
+  .note h2 { scroll-margin-top: 16px; }
+  .note h3 { font-size: 20px; letter-spacing: -0.01em; margin: 32px 0 8px; }
+  .note p, .note ul, .note ol { max-width: 700px; }
+  .note p { margin: 0 0 14px; }
+  .note li { margin-bottom: 8px; }
+  .note ul, .note ol { padding-left: 22px; margin: 0 0 14px; }
+  .note code { font: 0.88em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--accent-soft); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+  .note pre { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 0 0 16px; max-width: 100%; overflow-x: auto; font: 13.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; -webkit-overflow-scrolling: touch; }
+  .note pre.prompt { white-space: pre-wrap; font: inherit; font-size: 16px; color: var(--ink); border-left: 3px solid var(--accent); }
+  .note pre code { background: none; padding: 0; font: inherit; overflow-wrap: normal; }
+  .note .label { font-weight: 600; margin: 22px 0 6px; }
+  .note .aside { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; color: var(--muted); }
+  .scroll { overflow-x: auto; max-width: 100%; margin: 0 0 16px; -webkit-overflow-scrolling: touch; }
+  .figure { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 8px; margin: 22px 0; }
+  .figure svg { display: block; width: 100%; height: auto; font-family: inherit; }
+  .figure .tall { display: none; max-width: 380px; margin: 0 auto; }
+  .figure .t-accent { fill: var(--accent); } .figure .t-ink { fill: var(--ink); } .figure .t-muted { fill: var(--muted); } .figure .t-on { fill: var(--bg); }
+  .figure .solid { fill: var(--accent); } .figure .card { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; } .figure .arrow { stroke: var(--muted); stroke-width: 2; opacity: .55; }
+  table.cmp { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 15.5px; }
+  table.cmp th, table.cmp td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  table.cmp thead th { font-size: 14px; color: var(--ink); border-bottom: 2px solid var(--accent); }
+  table.cmp tbody th { font-weight: 600; white-space: nowrap; color: var(--ink); }
+  table.cmp td { color: var(--muted); }
+  @media (max-width: 640px) {
+    .figure .wide { display: none; }
+    .figure .tall { display: block; }
+    table.cmp { min-width: 0; font-size: 14px; }
+    table.cmp th, table.cmp td { padding: 8px 7px; }
+    table.cmp tbody th { white-space: normal; }
+    table.cmp thead th { font-size: 13px; }
+  }
+  .figure .hi { fill: var(--accent); }
+  .figure .lbl { fill: var(--muted); font-size: 12px; }
+  .figure .flow { stroke: var(--muted); stroke-width: 2; fill: none; opacity: .6; }
+  .figure .head { fill: var(--muted); opacity: .6; }
+  table.cmp tbody th code { white-space: nowrap; overflow-wrap: normal; }
+  table.cmp.four { min-width: 640px; }
+  @media (max-width: 640px) { table.cmp.four { min-width: 600px; } }
+  .coming { color: var(--muted); padding-left: 22px; }
+  .coming li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap"><a class="brand" href="/"><svg class="mark" viewBox="0 0 116 100" aria-hidden="true"><path d="M0 0H20L50 36L80 0H100V72H80V30L50 66L20 30V100H0Z"/><path d="M26 43L46 67V82H116V100H26Z"/></svg>McVickar Labs</a><nav aria-label="Site"><a href="/products/">Products</a><a href="/news/">News</a><a href="/notes/">Notes</a><a href="mailto:testing@mcvickar.com">Contact</a></nav></div>
+  </header>
+
+  <main class="wrap">
+    <article class="note">
+    <section class="hero">
+      <p class="eyebrow"><a href="/notes/">A McVickar Labs working note</a></p>
+      <h1>Testing without fooling yourself</h1>
+      <p class="lede">The testing rules behind an app that reads people's bank statements, where a wrong number is worse than no number.</p>
+      <p class="byline">Jack McVickar · Published <time datetime="2026-12-10">December 10, 2026</time> · Last updated <time datetime="2026-12-10">December 10, 2026</time> · Version 1.0</p>
+    </section>
+
+    <h2 id="the-rule-never-show-a-number-you-can-t-point-to">The rule: never show a number you can't point to</h2>
+    <p>The app may say UNKNOWN; it may never guess. Every figure on screen traces to a page of a source document, and when it can't read one it says so and names what's missing.</p>
+    <p>That rule shapes the tests as much as the app:</p>
+    <ul>
+      <li><b>A test checks that the app says UNKNOWN or VERIFY when it should,</b> not only that it gets the easy cases right. "It shows a number" is not a pass.</li>
+      <li><b>When two sources disagree, the app shows both and flags it.</b> It never picks one quietly, and a test pins that behavior.</li>
+      <li><b>Reports from Claude Code follow the same rule.</b> "Attributed, not proven" and "not measured yet" are normal, welcome lines. A confident sentence with nothing behind it is the failure.</li>
+    </ul>
+
+    <h2 id="what-tested-means-here">What "tested" means here</h2>
+    <p>A change is tested when the full suite has passed on the exact commit that will ship, and someone has looked at the screens. Anything less is "built", not "tested".</p>
+    <div class="scroll">
+    <table class="cmp">
+      <thead><tr><th scope="col">Step</th><th scope="col">What runs</th><th scope="col">Where it runs</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1. Build on a branch</th><td>the change itself</td><td>background</td></tr>
+        <tr><th scope="row">2. Fast suites</th><td>about 850 logic tests plus the checks against the old engine</td><td>background, any time</td></tr>
+        <tr><th scope="row">3. Merge locally</th><td>the branch joins the main line; not pushed</td><td>background</td></tr>
+        <tr><th scope="row">4. Full suite on the merge commit</th><td>every test, including the ones that drive the real app on screen, in three chunks of about 35 minutes</td><td>the screen, queued</td></tr>
+        <tr><th scope="row">5. Screenshots</th><td>real window captures of the changed screens, light and dark, small and large window</td><td>the screen, queued</td></tr>
+        <tr><th scope="row">6. Someone looks</th><td>Claude Code looks at every capture and says what it saw</td><td>background</td></tr>
+        <tr><th scope="row">7. Leak check</th><td>no real data in what's about to be pushed (next section)</td><td>background, needs my password</td></tr>
+        <tr><th scope="row">8. Push</th><td>only if 4, 6 and 7 all pass on that same commit</td><td>background</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p><b>If the commit changes, the suite starts over.</b> A passing run on yesterday's commit says nothing about today's.</p>
+    <p><b>Tests that pass aren't proof a screen looks right.</b> Two real defects in one week were caught only in screenshots: a label cut through the middle of two account numbers, and buttons that read "Show…" and "Report…" at the default width. Both had passing tests.</p>
+
+    <h2 id="checking-against-the-real-thing-without-leaking-it">Checking against the real thing without leaking it</h2>
+    <p>Made-up test data only proves the app handles made-up data. So the app is also checked against a real set of documents, in a way that never lets that data near the code.</p>
+    <ul>
+      <li><b>The repository holds only synthetic data, ever.</b> Every test fixture is invented: people, accounts and amounts.</li>
+      <li><b>The real-data check runs on a copy, outside the repository.</b> An older engine that already reads the same documents acts as the "oracle". Both read the copy, and only counts and masked shapes come back: "1,732 closing balances equal, 19 different, all from one bank", never a figure or a name.</li>
+      <li><b>The leak check runs before any push that changes tests or reading rules.</b> It loads the real values into memory only, scans every file in the repository for any of them, and must report 0 hits on the exact commit being pushed. It needs my password to unlock the real data, so it can't run without me.</li>
+      <li><b>A gate before testers.</b> Before a pilot, a written pass/fail on the real set: what agrees, what differs, and for each difference whether the new app or the old engine is right. The new app was right more often than expected; the old engine had been filing a loan's balance as a savings balance for months.</li>
+    </ul>
+
+    <h2 id="when-something-fails-diagnose-don-t-guess">When something fails: diagnose, don't guess</h2>
+    <p>A fix written before the cause is known costs a full test cycle when it's wrong. A diagnostic that logs what actually happens costs minutes.</p>
+    <p>A real example from one week:</p>
+    <ol>
+      <li><b>The failure:</b> with several rows selected, clicking one of them left nothing selected. It failed in two full runs.</li>
+      <li><b>First diagnostic</b> (2 minutes on screen): five variations of the click, logging what was selected a second later. It showed the bug happened every time the clicked row was already selected, with or without a dialog before it. It didn't show why.</li>
+      <li><b>Second diagnostic</b> (11 minutes): logged exactly what the system's table component handed the app, and tried three candidate fixes side by side behind a test-only switch. The table itself handed over an empty selection, even with none of the app's own logic in the way.</li>
+      <li><b>The fix:</b> the one candidate that ended right, 26 lines. It passed the full suite the first time.</li>
+    </ol>
+    <p>Two diagnostic runs, about 15 minutes of screen time, and no wrong fix shipped. Telling Claude Code "a fix written without knowing which it is would be a guess" is an acceptable answer, and the right one.</p>
+
+    <h2 id="prompts-you-can-copy">Prompts you can copy</h2>
+    <p class="label">Set the rule for a project, in its rules file:</p>
+    <pre class="prompt">Never fabricate or estimate a figure. When something is unknown, say UNKNOWN or VERIFY and name what's missing. Every figure must trace to a source document. This applies to your reports too: say what you know, what you inferred, and what you didn't check.</pre>
+    <p class="label">The merge rule:</p>
+    <pre class="prompt">Build on a branch. Merge locally. Run the full suite on the exact merge commit, including UI tests. Look at a screenshot of every changed screen. Push only when all of that passed on that commit; if the commit changes, start the suite over.</pre>
+    <p class="label">When a test fails:</p>
+    <pre class="prompt">Before fixing it, tell me whether the cause is proven or inferred. If it's inferred, don't write a fix: add a diagnostic that logs what really happens (and, if useful, tries the candidate fixes side by side behind a test-only switch), queue it, and report what it shows.</pre>
+    <p class="label">Asking for honest screenshots:</p>
+    <pre class="prompt">Take real window captures (not the app's own snapshot) of the changed screens at the smallest and a normal window size, light and dark. Look at every one and tell me what you see, including anything cut off, before you say it passes.</pre>
+
+    <h2 id="hard-won-tips">Hard-won tips</h2>
+    <ul>
+      <li><b>The app's own screenshot can lie.</b> An in-app snapshot drew a sidebar blank and dark-mode text dark-on-dark; a real window capture showed both were fine. Use real captures before calling a defect.</li>
+      <li><b>Tests can depend on leftovers.</b> A test passed in the full run only because another test cleaned up after it; run alone, it started on the wrong screen. Tests now set the state they need at launch.</li>
+      <li><b>A safety check will catch your own test files.</b> A scan for unencrypted data flagged a new folder of made-up test statements. The fix was listing that folder as test data, not loosening the scan.</li>
+      <li><b>"Flaky" is a guess too.</b> One test that "just failed sometimes" turned out to be a real bug in the system's table component. Treat a repeat failure as real until shown otherwise.</li>
+      <li><b>Never build into the folder a running test is using.</b> One build replaced the app halfway through a test run, and that whole chunk had to be thrown out (<a href="/notes/many-projects-one-mac/">next note</a>).</li>
+      <li><b>Measure before you optimize.</b> A screen that "took 6 seconds" took 0.2 seconds; the test asking the app questions in a loop was the slow part.</li>
+    </ul>
+
+    <h2 id="changes">Changes</h2>
+    <div class="scroll">
+    <table class="cmp changes">
+      <thead><tr><th scope="col">Version</th><th scope="col">Date</th><th scope="col">What changed</th></tr></thead>
+      <tbody>
+        <tr><td>1.0</td><td><time datetime="2026-12-10">December 10, 2026</time></td><td>First published.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 McVickar Labs, LLC</span>
+    <span><a href="/">McVickar Labs</a> · <a href="mailto:testing@mcvickar.com">testing@mcvickar.com</a></span>
+    <span class="updates"><b>Get updates</b><span><a href="/feed.xml">Follow the feed</a> · Works in most news and mail apps.</span><span><a href="mailto:testing@mcvickar.com?subject=Send%20me%20updates&amp;body=Which%20products%3A%20(all%20%2F%20Divorce%20Discovery%20Assistant%20%2F%20PJ%20Journal%20%2F%20PJ%20Talk)%0D%0A">Email me updates</a> · We'll email you when something ships. No tracking, and one reply stops it.</span></span>
+    <span class="stamp">Last updated <time datetime="2026-12-10">December 10, 2026</time></span>
+  </footer>
+</body>
+</html>
