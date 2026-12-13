@@ -5,8 +5,16 @@
   <subtitle>Releases, betas and site updates from McVickar Labs.</subtitle>
   <link rel="self" type="application/atom+xml" href="https://mcvickarlabs.com/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://mcvickarlabs.com/news/"/>
-  <updated>2026-12-10T18:00:00-06:00</updated>
+  <updated>2026-12-13T12:00:00-06:00</updated>
   <author><name>McVickar Labs</name></author>
+  <entry>
+    <id>https://mcvickarlabs.com/news/#2026-12-13-dda-linked-accounts-bulk-assign</id>
+    <title>Divorce Discovery Assistant: Linked accounts, bulk assign, and statements with more than one account</title>
+    <link rel="alternate" type="text/html" href="https://mcvickarlabs.com/news/#2026-12-13-dda-linked-accounts-bulk-assign"/>
+    <updated>2026-12-13T12:00:00-06:00</updated>
+    <category term="Divorce Discovery Assistant"/>
+    <summary>New in the Divorce Discovery Assistant beta: assign many statements to an account at once. Link two numbers that are really one account, such as a reissued card; Divorce Discovery Assistant shows them together and says a person linked them. More U.S. Bank statement layouts are read, including overdrawn balances, shown as negative. Credit union statements that print a savings account and a loan on one paper: each part is read as its own account. Where it can't read a figure, it still says UNKNOWN and never guesses. The beta is by request.</summary>
+  </entry>
   <entry>
     <id>https://mcvickarlabs.com/news/#2026-12-10-three-more-notes</id>
     <title>Three more free working notes: building apps with Claude, testing, and sharing one Mac</title>
