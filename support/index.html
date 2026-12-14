@@ -170,11 +170,12 @@
   .faq details[open] summary::after { content: "\2212"; }
   .faq summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   .faq details p { margin: 0; padding: 0 18px 16px; color: var(--muted); max-width: 760px; overflow-wrap: anywhere; }
+  @media (max-width: 430px) { header nav { gap: 6px 12px; font-size: 13.5px; flex-wrap: wrap; } }
 </style>
 </head>
 <body>
   <header>
-    <div class="wrap"><a class="brand" href="/"><svg class="mark" viewBox="0 0 116 100" aria-hidden="true"><path d="M0 0H20L50 36L80 0H100V72H80V30L50 66L20 30V100H0Z"/><path d="M26 43L46 67V82H116V100H26Z"/></svg>McVickar Labs</a><nav aria-label="Site"><a href="/products/">Products</a><a href="/news/">News</a><a href="/notes/">Notes</a><a href="/support/" aria-current="page">Support</a><a href="mailto:testing@mcvickar.com">Contact</a></nav></div>
+    <div class="wrap"><a class="brand" href="/"><svg class="mark" viewBox="0 0 116 100" aria-hidden="true"><path d="M0 0H20L50 36L80 0H100V72H80V30L50 66L20 30V100H0Z"/><path d="M26 43L46 67V82H116V100H26Z"/></svg>McVickar Labs</a><nav aria-label="Site"><a href="/products/">Products</a><a href="/news/">News</a><a href="/notes/">Notes</a><a href="/support/" aria-current="page">Support</a><a href="/about/">About</a><a href="mailto:testing@mcvickar.com">Contact</a></nav></div>
   </header>
 
   <main class="wrap">
