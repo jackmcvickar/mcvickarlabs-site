@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DDA Privacy Policy · McVickar Labs</title>
+<meta name="description" content="The privacy policy of DDA (Divorce Discovery Assistant) for Mac.">
+<meta property="og:title" content="DDA Privacy Policy · McVickar Labs">
+<meta property="og:description" content="The privacy policy of DDA (Divorce Discovery Assistant) for Mac.">
+<meta property="og:url" content="https://mcvickarlabs.com/dda/privacy/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://mcvickarlabs.com/dda/privacy/">
+<link rel="alternate" type="application/atom+xml" title="McVickar Labs: what's new" href="/feed.xml">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://mcvickarlabs.com/icon-512.png">
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --ink: #1c1c1e;
+    --muted: #5f6368;
+    --line: #e3e1db;
+    --accent: #2f5d50;
+    --accent-soft: #e6efeb;
+    --shadow: rgba(0, 0, 0, 0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141515;
+      --surface: #1c1d1e;
+      --ink: #ececea;
+      --muted: #a2a5a8;
+      --line: #2c2e30;
+      --accent: #8cc3b0;
+      --accent-soft: #1f2b27;
+      --shadow: rgba(0, 0, 0, 0.5);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .brand { color: var(--ink); text-decoration: none !important; display: flex; align-items: center; gap: 12px; font-weight: 600; letter-spacing: -0.01em; font-size: 18px; }
+  .mark { width: 35px; height: 30px; fill: var(--accent); flex: none; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  header nav { display: flex; gap: 22px; font-size: 15px; white-space: nowrap; }
+  header nav a { color: var(--muted); }
+  header nav a:hover, header nav a[aria-current="page"] { color: var(--ink); text-decoration: none; }
+  .hero { padding: 72px 0 12px; }
+  h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 18px; font-weight: 650; }
+  .lede { font-size: 19px; color: var(--muted); max-width: 620px; margin: 0; }
+  .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 44px 0 8px; }
+  .principle { border-top: 2px solid var(--accent); padding-top: 12px; }
+  .principle b { display: block; margin-bottom: 4px; }
+  .principle span { color: var(--muted); font-size: 15px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 56px 0 16px; font-weight: 600; }
+  .apps { display: grid; gap: 14px; }
+  .app {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 22px 22px 20px;
+  }
+  .app { position: relative; }
+  .app.linked { transition: border-color .15s, box-shadow .15s; }
+  .app.linked:hover, .app.linked:focus-within { border-color: var(--accent); box-shadow: 0 2px 12px var(--shadow); }
+  .app h3 a { color: inherit; text-decoration: none; }
+  .app h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+  .app h3 a:focus-visible { outline: none; }
+  .app h3 a:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .app .links a { position: relative; z-index: 1; }
+  .app .links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+  .app-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; margin-bottom: 6px; }
+  .app h3 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+  .tag { font-size: 12.5px; color: var(--accent); background: var(--accent-soft); padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+  .app p { margin: 0 0 12px; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  footer.wrap { margin-top: 72px; padding: 28px 20px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+  footer .stamp { flex-basis: 100%; font-size: 13px; }
+  footer .updates { flex-basis: 100%; }
+  footer .updates b { color: var(--ink); font-weight: 600; }
+  footer .updates span { display: block; }
+  @media (max-width: 430px) {
+    header nav { gap: 14px; font-size: 14px; }
+    .brand { gap: 9px; font-size: 17px; }
+  }
+  .cta { margin-top: 56px; background: var(--accent-soft); border-radius: 14px; padding: 24px; }
+  .cta h3 { margin: 0 0 6px; font-size: 20px; }
+  .cta p { margin: 0 0 12px; color: var(--muted); }
+  .button { display: inline-block; background: var(--accent); color: var(--bg) !important; padding: 10px 18px; border-radius: 10px; font-weight: 600; text-decoration: none !important; }
+  .testers { margin-top: 18px; }
+  .tester { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .tester:last-child { padding-bottom: 0; }
+  .tester b { display: block; }
+  .tester span { color: var(--muted); font-size: 15px; }
+  .tester .button { flex: none; white-space: nowrap; }
+  .button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 640px) {
+    .tester { flex-direction: column; align-items: stretch; }
+    .tester .button { text-align: center; white-space: normal; }
+  }
+  .entries { display: grid; gap: 14px; margin-top: 40px; }
+  .entry { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; scroll-margin-top: 16px; }
+  .entry:target { border-color: var(--accent); }
+  .entry .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+  .entry h3 { margin: 0 0 6px; font-size: 20px; letter-spacing: -0.01em; }
+  .entry h3 a { color: inherit; }
+  .entry p { margin: 0; color: var(--muted); }
+  @media (max-width: 430px) {
+    header .wrap { flex-wrap: wrap; row-gap: 10px; }
+  }
+  @media (max-width: 430px) {
+    header .wrap { flex-wrap: wrap; row-gap: 10px; }
+  }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: 0.02em; margin: 0 0 10px; }
+  .byline { color: var(--muted); font-size: 14px; margin: 18px 0 0; }
+  .note h2 { scroll-margin-top: 16px; }
+  .note h3 { font-size: 20px; letter-spacing: -0.01em; margin: 32px 0 8px; }
+  .note p, .note ul, .note ol { max-width: 700px; }
+  .note p { margin: 0 0 14px; }
+  .note li { margin-bottom: 8px; }
+  .note ul, .note ol { padding-left: 22px; margin: 0 0 14px; }
+  .note code { font: 0.88em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--accent-soft); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+  .note pre { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 0 0 16px; max-width: 100%; overflow-x: auto; font: 13.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; -webkit-overflow-scrolling: touch; }
+  .note pre.prompt { white-space: pre-wrap; font: inherit; font-size: 16px; color: var(--ink); border-left: 3px solid var(--accent); }
+  .note pre code { background: none; padding: 0; font: inherit; overflow-wrap: normal; }
+  .note .label { font-weight: 600; margin: 22px 0 6px; }
+  .note .aside { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; color: var(--muted); }
+  .scroll { overflow-x: auto; max-width: 100%; margin: 0 0 16px; -webkit-overflow-scrolling: touch; }
+  .figure { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 8px; margin: 22px 0; }
+  .figure svg { display: block; width: 100%; height: auto; font-family: inherit; }
+  .figure .tall { display: none; max-width: 380px; margin: 0 auto; }
+  .figure .t-accent { fill: var(--accent); } .figure .t-ink { fill: var(--ink); } .figure .t-muted { fill: var(--muted); } .figure .t-on { fill: var(--bg); }
+  .figure .solid { fill: var(--accent); } .figure .card { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; } .figure .arrow { stroke: var(--muted); stroke-width: 2; opacity: .55; }
+  table.cmp { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 15.5px; }
+  table.cmp th, table.cmp td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  table.cmp thead th { font-size: 14px; color: var(--ink); border-bottom: 2px solid var(--accent); }
+  table.cmp tbody th { font-weight: 600; white-space: nowrap; color: var(--ink); }
+  table.cmp td { color: var(--muted); }
+  @media (max-width: 640px) {
+    .figure .wide { display: none; }
+    .figure .tall { display: block; }
+    table.cmp { min-width: 0; font-size: 14px; }
+    table.cmp th, table.cmp td { padding: 8px 7px; }
+    table.cmp tbody th { white-space: normal; }
+    table.cmp thead th { font-size: 13px; }
+  }
+  .coming { color: var(--muted); padding-left: 22px; }
+  .coming li { margin-bottom: 6px; }
+  .jump { margin: 18px 0 0; font-size: 15px; color: var(--muted); }
+  main h2 { scroll-margin-top: 16px; }
+  .help { padding-left: 22px; margin: 0; max-width: 700px; }
+  .help li { margin-bottom: 10px; }
+  .help li span { color: var(--muted); }
+  .warn { background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 10px; padding: 16px 18px; margin: 22px 0 0; max-width: 700px; }
+  .faq { display: grid; gap: 10px; }
+  .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; scroll-margin-top: 16px; }
+  .faq details[open], .faq details:target { border-color: var(--accent); }
+  .faq summary { cursor: pointer; padding: 14px 18px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 14px; border-radius: 12px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--accent); font-weight: 400; font-size: 20px; line-height: 1; flex: none; }
+  .faq details[open] summary::after { content: "\2212"; }
+  .faq summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .faq details p { margin: 0; padding: 0 18px 16px; color: var(--muted); max-width: 760px; overflow-wrap: anywhere; }
+  .about p { max-width: 700px; margin: 0 0 14px; }
+  .about .help li { color: var(--muted); }
+  .about .help li b { color: var(--ink); }
+  .timeline { list-style: none; margin: 0; padding: 0; max-width: 700px; border-left: 2px solid var(--accent); }
+  .timeline li { display: grid; grid-template-columns: 170px 1fr; gap: 2px 16px; padding: 7px 0 7px 18px; }
+  .timeline time { font-weight: 600; white-space: nowrap; }
+  .timeline span { color: var(--muted); }
+  @media (max-width: 640px) { .timeline li { grid-template-columns: 1fr; } }
+  @media (max-width: 430px) { header nav { gap: 6px 12px; font-size: 13.5px; flex-wrap: wrap; } }
+  .policy h1 { margin-bottom: 10px; }
+  .policy article h2 { font-size: 21px; text-transform: none; letter-spacing: -0.01em; color: var(--ink); margin: 36px 0 10px; }
+  .policy article p, .policy article ul { max-width: 700px; margin: 0 0 14px; }
+  .policy article ul { padding-left: 22px; }
+  .policy article li { margin-bottom: 8px; }
+  .policy article { margin-top: 28px; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap"><a class="brand" href="/"><svg class="mark" viewBox="0 0 116 100" aria-hidden="true"><path d="M0 0H20L50 36L80 0H100V72H80V30L50 66L20 30V100H0Z"/><path d="M26 43L46 67V82H116V100H26Z"/></svg>McVickar Labs</a><nav aria-label="Site"><a href="/products/">Products</a><a href="/news/">News</a><a href="/notes/">Notes</a><a href="/support/">Support</a><a href="/about/">About</a><a href="mailto:beta@mcvickarlabs.com">Contact</a></nav></div>
+  </header>
+
+  <main class="wrap policy">
+    <section class="hero">
+      <h1>DDA Privacy Policy</h1>
+      <p class="byline"><em>DDA (Divorce Discovery Assistant) for Mac &#183; Effective December 16, 2026</em></p>
+    </section>
+
+    <article>
+<p><strong>The short version:</strong> everything DDA does happens on your Mac. Your case data is encrypted and locked with a password only you know. DDA has no accounts and no internet access, and we never see your cases. Nothing leaves your Mac unless you export it yourself.</p>
+
+<h2>Who we are</h2>
+<p>DDA is made by Jack McVickar, an independent developer. Questions about this policy: <a href="mailto:beta@mcvickarlabs.com">beta@mcvickarlabs.com</a>.</p>
+<p>DDA organizes and verifies documents. It does not give legal advice.</p>
+
+<h2>What DDA stores, and where</h2>
+<p>DDA keeps everything in its own private folder on your Mac, which macOS gives each app (its &#8220;sandbox container&#8221;). For each case, that includes:</p>
+<ul>
+<li>the case&#8217;s database: accounts, statements, notes, people, dates and your work in DDA;</li>
+<li>encrypted copies of the documents you add;</li>
+<li>the text DDA reads from those documents.</li>
+</ul>
+<p>All of it is encrypted with AES-256. Each case has its own random key, and those keys are locked by your app password. <strong>Your password itself is never stored.</strong></p>
+<p>DDA keeps only the last 4 digits of account numbers in its records, and hides longer numbers wherever it shows text. The document copies are your originals as the bank or issuer printed them, so they still contain whatever is on them, including full account numbers. They stay encrypted inside DDA.</p>
+
+<h2>Your password and recovery key</h2>
+<p>When you set up DDA, you choose an app password and DDA shows you a recovery key once. <strong>If you forget your password, the recovery key is the only way back in.</strong> Without the password or the recovery key, nobody can open your cases: not Apple, and not us. We can&#8217;t reset it for you.</p>
+<p>If you turn on Touch ID (it&#8217;s off by default), DDA keeps an unlock key in your Mac&#8217;s Keychain on that Mac only. It is never synced or backed up, and it stops working if your fingerprints change.</p>
+
+<h2>Your original documents</h2>
+<p>DDA only reads the files and folders you point it at. It never moves, renames, changes or deletes them; they stay exactly where they were. If a file in a cloud folder (iCloud Drive, Dropbox, Google Drive, OneDrive, Box) is stored online only, DDA asks your own sync app to download it, the same as opening it yourself. DDA doesn&#8217;t change your sync settings.</p>
+
+<h2>What we collect</h2>
+<p><strong>Nothing.</strong> DDA has no network access at all, so it can&#8217;t send anything anywhere: no accounts, analytics, ads, tracking, or outside code that reports back. We can&#8217;t see your cases, your documents or how you use DDA.</p>
+<p>Information reaches us only if you choose to send it:</p>
+<ul>
+<li><strong>Email you send us.</strong></li>
+<li><strong>Diagnostics you copy and send.</strong> Help &#9656; Diagnostics shows counts, sizes, timings, app and macOS versions, your Mac model, free disk space and error codes. It contains no document text, names or file names. Nothing is sent unless you copy it and send it yourself.</li>
+<li><strong>Reports you choose to send.</strong> If a statement isn&#8217;t recognized or something looks wrong, DDA can make a report file for you to send us. DDA shows you the whole report before it saves anything. It contains the layout of the page with every number turned into 9 and every uncommon word into X, and never contains document text, page images, account numbers, names, addresses, amounts, dates from your case, file names or paths. You save it where you choose and send it yourself; DDA can&#8217;t send it for you.</li>
+<li><strong>Crash reports</strong>, if you&#8217;ve chosen in macOS to share them with app developers. Apple delivers these.</li>
+</ul>
+
+<h2>During the beta (TestFlight)</h2>
+<p>If you&#8217;re testing DDA through Apple&#8217;s TestFlight, anything you send through TestFlight&#8217;s feedback (screenshots, comments, crash logs) reaches us through Apple, along with your tester email address. Please don&#8217;t include real case documents or personal details in screenshots or feedback. Apple&#8217;s handling of TestFlight data is covered by Apple&#8217;s privacy policy.</p>
+
+<h2>Exports and backups you make</h2>
+<p>Nothing leaves DDA unless you export it, and you choose where it goes.</p>
+<ul>
+<li><strong>Locked case packages and backups</strong> (the default) are encrypted with a passphrase. DDA shows it once and never stores it. Share the passphrase separately from the file.</li>
+<li><strong>Readable copies and &#8220;Open folders&#8221; publishing</strong> are <em>not</em> encrypted. DDA warns you before you make one. They contain your documents as they are, including full account numbers.</li>
+<li><strong>Audience settings</strong> (attorney, court, myself) decide what&#8217;s left out of an export, such as notes or history meant for a different audience. They leave things out; they don&#8217;t black anything out.</li>
+</ul>
+<p>Once you share an export, how it&#8217;s handled is up to you and whoever receives it.</p>
+
+<h2>Your Mac&#8217;s own features</h2>
+<ul>
+<li><strong>Time Machine</strong> backs up DDA&#8217;s folder like any other app&#8217;s. The backup holds the same encrypted files and still needs your password or recovery key.</li>
+<li><strong>Spotlight</strong> may list DDA&#8217;s file names, which are random codes. It can&#8217;t search what&#8217;s inside them.</li>
+<li><strong>Printing</strong> goes through macOS&#8217;s print system like any other app.</li>
+</ul>
+
+<h2>Permissions DDA asks for</h2>
+<ul>
+<li><strong>Files and folders you choose:</strong> to read your documents, and to save exports where you pick.</li>
+<li><strong>Printing:</strong> to print reports, the &#8220;How to open&#8221; sheet, or your recovery key.</li>
+<li><strong>Touch ID</strong> (optional): to unlock DDA instead of typing your password.</li>
+</ul>
+
+<h2>Deleting your data</h2>
+<p>Your cases live only on your Mac, so you&#8217;re the one who deletes them. We have nothing to delete on our side.</p>
+<ul>
+<li><strong>One case:</strong> in DDA, choose <strong>Case &#9656; Delete Case&#8230;</strong> and type the case&#8217;s name to confirm. This removes everything DDA keeps about that case from your Mac: its database, the encrypted document copies, the text read from them, and the case&#8217;s key.</li>
+<li><strong>Everything:</strong> in DDA&#8217;s Settings &#9656; General, choose <strong>Delete All DDA Data&#8230;</strong>, type DELETE ALL, and enter your app password or recovery key. This removes every case (including Replaced cases), DDA&#8217;s master key, the Touch ID unlock key in your Keychain, and DDA&#8217;s settings. Then move the DDA app to the Trash. <strong>Run Delete All DDA Data before deleting the app:</strong> deleting the app alone doesn&#8217;t remove your data.</li>
+<li><strong>Earlier copies from a restore:</strong> if you restored a case from a backup and replaced the copy that was on your Mac, the earlier copy is kept under Open Case &#9656; Replaced cases until you choose Remove&#8230;.</li>
+</ul>
+<p>Deleting can&#8217;t be undone. Once a case&#8217;s key is gone, any leftover or backed-up copy of that case can&#8217;t be opened by anyone, including us.</p>
+<p>DDA can&#8217;t delete things it doesn&#8217;t control:</p>
+<ul>
+<li>exports and backups you saved, wherever you saved them;</li>
+<li>Time Machine copies, which stay encrypted (delete them with Time Machine, or let them age out);</li>
+<li>your original documents, which DDA never changed;</li>
+<li>anything you printed, emailed or handed to someone.</li>
+</ul>
+<h2>Children</h2>
+<p>DDA is meant for adults and law offices, not for children. Cases can include information about family members, including children. That information stays in the encrypted case like everything else.</p>
+
+<h2>Changes to this policy</h2>
+<p>If this policy changes, we&#8217;ll post the new version here with a new effective date. If DDA ever starts handling data differently, such as by connecting to the internet, this policy will say so before that version is released.</p>
+
+<h2>Contact</h2>
+<p><a href="mailto:beta@mcvickarlabs.com">beta@mcvickarlabs.com</a></p>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 McVickar Labs, LLC</span>
+    <span><a href="/">McVickar Labs</a> · <a href="mailto:beta@mcvickarlabs.com">beta@mcvickarlabs.com</a></span>
+    <span class="updates"><b>Get updates</b><span><a href="/feed.xml">Follow the feed</a> · Works in most news and mail apps.</span><span><a href="mailto:beta@mcvickarlabs.com?subject=Send%20me%20updates&amp;body=Which%20products%3A%20(all%20%2F%20Divorce%20Discovery%20Assistant%20%2F%20PJ%20Journal%20%2F%20PJ%20Talk)%0D%0A">Email me updates</a> · We'll email you when something ships. No tracking, and one reply stops it.</span></span>
+    <span class="stamp">Last updated <time datetime="2026-12-16">December 16, 2026</time></span>
+  </footer>
+</body>
+</html>
