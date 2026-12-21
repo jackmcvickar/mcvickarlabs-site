@@ -14,7 +14,16 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:image" content="https://mcvickarlabs.com/icon-512.png">
+<meta property="og:image" content="https://mcvickarlabs.com/notes/from-relay-to-runner/relay-to-runner.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Five stages from relay to Runner: files not pasting, one screen one queue, a log and a dashboard, cost of quality, and the Runner; who decides, designs and builds; and what is never automated.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="From relay to Runner: closing the loop on AI development">
+<meta name="twitter:description" content="A McVickar Labs working note on how one person went from copying prompts between a Claude chat and Claude Code to a shared inbox and a Runner.">
+<meta name="twitter:image" content="https://mcvickarlabs.com/notes/from-relay-to-runner/relay-to-runner.png">
+<meta name="twitter:image:alt" content="Five stages from relay to Runner: files not pasting, one screen one queue, a log and a dashboard, cost of quality, and the Runner; who decides, designs and builds; and what is never automated.">
 <style>
   :root {
     --bg: #faf9f6;
@@ -163,8 +172,9 @@
   .coming { color: var(--muted); padding-left: 22px; }
   .coming li { margin-bottom: 6px; }
   @media (max-width: 430px) { header nav { gap: 6px 12px; font-size: 13.5px; flex-wrap: wrap; } }
-  .figure.placeholder { border-style: dashed; padding: 36px 20px; text-align: center; color: var(--muted); }
-  .figure.placeholder p { margin: 0 auto; }
+  figure.figure { margin: 22px 0; }
+  .figure img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  .figure figcaption { margin: 8px 4px 2px; font-size: 14px; color: var(--muted); text-align: center; }
 </style>
 </head>
 <body>
@@ -177,7 +187,7 @@
     <section class="hero">
       <p class="eyebrow"><a href="/notes/">A McVickar Labs working note</a></p>
       <h1>From relay to Runner: closing the loop on AI development</h1>
-      <p class="byline">Jack McVickar · Published <time datetime="2026-12-21">December 21, 2026</time> · Last updated <time datetime="2026-12-21">December 21, 2026</time> · Version 1.0</p>
+      <p class="byline">Jack McVickar · Published <time datetime="2026-12-21">December 21, 2026</time> · Last updated <time datetime="2026-12-21">December 21, 2026</time> · Version 1.1</p>
     </section>
 
     <h2 id="problem">Where this started: me as the copy-paste step</h2>
@@ -228,12 +238,10 @@
       <li>Write down the steps an agent must never take on its own (push, publish, delete), and enforce them with a block, not a request.</li>
     </ol>
 
-    <!-- PLACEHOLDER (hidden until the visual arrives): the DDA architect will supply a matching visual for this note.
-         To use it, drop the picture in as <div class="figure" id="see-it">…</div> and delete this block.
-    <div class="figure placeholder" id="see-it">
-      <p>Picture to come: the loop from relay to Runner.</p>
-    </div>
-    -->
+    <figure class="figure" id="see-it">
+      <a href="relay-to-runner.png"><img src="relay-to-runner.png" width="2400" height="1260" alt="Five stages from relay to Runner: files not pasting, one screen one queue, a log and a dashboard, cost of quality, and the Runner; who decides, designs and builds; and what is never automated."></a>
+      <figcaption>Automate the walking, not the deciding.</figcaption>
+    </figure>
 
     <h2 id="tips">What I’d tell someone starting out</h2>
     <ul>
@@ -250,6 +258,7 @@
     <table class="cmp changes">
       <thead><tr><th scope="col">Version</th><th scope="col">Date</th><th scope="col">What changed</th></tr></thead>
       <tbody>
+        <tr><td>1.1</td><td><time datetime="2026-12-21">December 21, 2026</time></td><td>Added the process visual.</td></tr>
         <tr><td>1.0</td><td><time datetime="2026-12-21">December 21, 2026</time></td><td>First published.</td></tr>
       </tbody>
     </table>
