@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>From relay to Runner: closing the loop on AI development · McVickar Labs</title>
-<meta name="description" content="A McVickar Labs working note. How one person stopped being the copy-paste step between a Claude chat and Claude Code: five stages, from files in a folder to a Runner. Shared freely.">
+<meta name="description" content="A McVickar Labs working note on how one person went from copying prompts between a Claude chat and Claude Code to a shared inbox and a Runner.">
 <meta property="og:title" content="From relay to Runner: closing the loop on AI development">
-<meta property="og:description" content="A McVickar Labs working note. How one person stopped being the copy-paste step between a Claude chat and Claude Code: five stages, from files in a folder to a Runner. Shared freely.">
+<meta property="og:description" content="A McVickar Labs working note on how one person went from copying prompts between a Claude chat and Claude Code to a shared inbox and a Runner.">
 <meta property="og:url" content="https://mcvickarlabs.com/notes/from-relay-to-runner/">
 <meta property="og:type" content="article">
 <link rel="canonical" href="https://mcvickarlabs.com/notes/from-relay-to-runner/">
@@ -198,7 +198,7 @@
     <p><b>Lesson:</b> if you can’t see the loop, you can’t speed it up. The log is also where every later step gets its facts.</p>
 
     <h2 id="stage-4">Stage 4: cost of quality</h2>
-    <p>Once everything was logged, the numbers were uncomfortable. Across the lanes, test-only fixes outnumbered app fixes about three to one. Hundreds of re-runs. In one lane, a third of jobs needed a second pass. About four in five jobs running on the most capable model, including docs and merges.</p>
+    <p>Once everything was logged, the numbers were uncomfortable. Across the lanes, test-only fixes outnumbered app fixes about three to one. Hundreds of re-runs. In one lane, a third of jobs needed a second pass. And about four in five jobs ran on the most capable model, including docs and merges.</p>
     <p>So every job now records a fixed job type, its time and its model. The dashboard counts tokens per lane from Claude Code’s own logs on the Mac (counts only, never the conversation text), and shows a weekly quality line per lane. Two rules came out of it:</p>
     <ul>
       <li><b>Match the model to the job.</b> The strongest model for design, hard logic, reviews and anything touching security or private data; a lighter one for docs, site copy, dashboards and reports.</li>
@@ -213,10 +213,27 @@
     <p><b>Lesson:</b> automate the walking, not the deciding. I’m still the person in the middle; I’ve just stopped being the courier.</p>
     </section>
 
+    <h2 id="why-it-helps">Why it helps</h2>
+    <ul>
+      <li>The work keeps moving while I’m at my day job, in a meeting or asleep.</li>
+      <li>I still make every real decision; the system only removes the walking between windows.</li>
+      <li>Problems show up as numbers, not hunches: what’s waiting, what failed, and what it cost.</li>
+    </ul>
+
+    <h2 id="try-it">Try it</h2>
+    <p>You don’t need my setup to start. Try these with your own AI coding tool:</p>
+    <ol>
+      <li>Ask for hand-offs as files: “Write your report to REPORT_&lt;job&gt;.md and end it with the line DONE: &lt;job&gt;.”</li>
+      <li>Keep one list of what’s next and what’s waiting on you, and have every session update it before it stops.</li>
+      <li>Write down the steps an agent must never take on its own (push, publish, delete), and enforce them with a block, not a request.</li>
+    </ol>
+
+    <!-- PLACEHOLDER (hidden until the visual arrives): the DDA architect will supply a matching visual for this note.
+         To use it, drop the picture in as <div class="figure" id="see-it">…</div> and delete this block.
     <div class="figure placeholder" id="see-it">
-      <!-- PLACEHOLDER: the DDA architect will supply a matching visual for this note. Replace this block with it. -->
       <p>Picture to come: the loop from relay to Runner.</p>
     </div>
+    -->
 
     <h2 id="tips">What I’d tell someone starting out</h2>
     <ul>
