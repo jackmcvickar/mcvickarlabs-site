@@ -8,7 +8,7 @@ When you change a page's content, run `tools/stamp-updated.sh` on it before comm
 
 ## Brand
 
-`brand.css` holds the fonts (Inter, self-hosted in `fonts/`), the colour tokens and the header and footer logo; every page loads it. The logo files in `brand/`, and `icon.svg`, are copies of the approved artwork: replace them, never edit them.
+`brand.css` holds the fonts (Inter, self-hosted in `fonts/`), the colour tokens and the header and footer logo; every page loads it. The logo files in `brand/`, and `icon.svg`, are copies of the approved artwork: replace them, never edit them. The one exception: `brand/McVickarLabs_Header_*.svg` are the horizontal logos without the "Software Studio" subtitle (unreadable at header size), with the wordmark centred on the shield. Remake them if the artwork changes.
 
 ## Working notes (`/notes/`)
 
