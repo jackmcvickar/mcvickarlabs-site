@@ -6,6 +6,10 @@ When a page is added, add it to sitemap.xml.
 
 When you change a page's content, run `tools/stamp-updated.sh` on it before committing. (A typo or style-only fix may skip it.) It sets the page's "Last updated" date and its `lastmod` in sitemap.xml to today; `tools/stamp-updated.sh --self-test` checks the script on a temp copy.
 
+## Brand
+
+`brand.css` holds the fonts (Inter, self-hosted in `fonts/`), the colour tokens and the header and footer logo; every page loads it. The logo files in `brand/`, and `icon.svg`, are copies of the approved artwork: replace them, never edit them.
+
 ## Working notes (`/notes/`)
 
 Working notes are living documents. Every note page shows, under its title, "Jack McVickar · Published <date> · Last updated <date> · Version N.N", and ends with a "Changes" table, newest first (Version · Date · What changed).
